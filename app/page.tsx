@@ -1,76 +1,98 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { PRODUCTS as INITIAL_PRODUCTS } from '@/data/products';
 import { useCart } from '@/context/CartContext';
-import { useContent } from '@/context/ContentContext';
 import { Product } from '@/types/product';
-import { DEFAULT_CURATED_COLLECTIONS, DEFAULT_PRODUCT_SPOTLIGHT, DEFAULT_TESTIMONIALS } from '@/types/content';
-import ProductCard from '@/components/ProductCard';
-import HeroCarousel from '@/components/HeroCarousel';
 
-const DEFAULT_CONTENT = {
-  brandStory: {
-    eyebrow: 'THE NUTRI GHAR WAY',
-    heading: 'Rooted in Tradition.',
-    headingItalic: 'Made for Today.',
-    paragraph1: 'At Nutri Ghar, we believe you shouldn’t have to choose between the pure, heartwarming flavors of Indian heritage and the clean nutritional standards demanded by modern living.',
-    paragraph2: 'Every jar of stone-ground peanut butter and every handcrafted batch of ladoos begins with 100% whole ingredients: pure A2 desi cow ghee, California almonds, rich roasted gram flour, and wild forest honey.',
-    paragraph3: 'No industrial shortcuts. Zero palm oil, no artificial flavorings, and no chemical preservatives. Just honest, wholesome nutrition prepared exactly the way it would be in your family home.',
-    storyImage: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1000&auto=format&fit=crop&q=80',
-    quote: '“Food made with the warmth of a mother’s kitchen nourishes not just the body, but the soul.”',
+const STITCH_HERO_IMAGE =
+  '/images/dry-fruit-ladoos-banner.jpg';
+
+const STITCH_CATEGORIES = [
+  {
+    slug: 'mithai',
+    filterKey: 'mithai',
+    title: 'Dry Fruit Laddus',
+    subtitle: 'Dates & Ghee',
+    image: '/images/dry-fruit-ladoo-product.jpg',
   },
-  curatedCollections: DEFAULT_CURATED_COLLECTIONS,
-  productSpotlight: DEFAULT_PRODUCT_SPOTLIGHT,
-  testimonials: DEFAULT_TESTIMONIALS,
-  newsletter: {
-    heading: 'A Little Goodness in Your Inbox.',
-    description: 'Receive thoughtful wellness notes, seasonal kitchen recipes, and priority access to fresh batches.',
-    promoNote: 'We respect your privacy. No spam, ever. Unsubscribe anytime.',
+  {
+    slug: 'peanut-butter',
+    filterKey: 'peanut-butter',
+    title: 'Nut Butters',
+    subtitle: 'Stone-Ground',
+    image: '/images/peanut-butter-showcase.jpg',
   },
-};
+  {
+    slug: 'protein-nutrition',
+    filterKey: 'protein-nutrition',
+    title: 'Traditional Foods',
+    subtitle: 'Heirloom Recipes',
+    image: '/images/clean-protein-pouch-banner.jpg',
+  },
+  {
+    slug: 'healthy-snacks',
+    filterKey: 'healthy-snacks',
+    title: 'Homemade Spices',
+    subtitle: 'Sun-Dried & Milled',
+    image: '/images/nutrighar-infographic.png',
+  },
+  {
+    slug: 'healthy-snacks',
+    filterKey: 'healthy-snacks',
+    title: 'Healthy Snacks',
+    subtitle: 'Roasted Seeds & Bites',
+    image: '/images/dry-fruit-ladoos-banner.jpg',
+  },
+  {
+    slug: 'protein-nutrition',
+    filterKey: 'protein-nutrition',
+    title: 'Seasonal Specials',
+    subtitle: 'Limited Batches',
+    image: '/images/clean-protein-pouch-banner.jpg',
+  },
+];
+
+const MOBILE_HOME_CATEGORIES = [
+  { title: 'All', filterKey: 'all' },
+  { title: 'Dry Fruit Laddus', filterKey: 'mithai' },
+  { title: 'Nut Butters', filterKey: 'peanut-butter' },
+  { title: 'Chyawanprash', filterKey: 'protein-nutrition' },
+  { title: 'Spices', filterKey: 'healthy-snacks' },
+];
+
+const STORY_IMG_1 =
+  '/images/clean-protein-pouch-banner.jpg';
+const STORY_IMG_2 =
+  '/images/peanut-butter-banner.jpg';
+const INGREDIENTS_IMG =
+  '/images/dry-fruit-ladoos-banner.jpg';
+
+const SOCIAL_GALLERY = [
+  { src: STITCH_HERO_IMAGE, alt: 'Nutrighar kitchen spread' },
+  { src: STORY_IMG_1, alt: 'Roasting dry fruits in brass kadhai' },
+  { src: STITCH_CATEGORIES[0].image, alt: 'Freshly rolled dry fruit laddus' },
+  { src: STITCH_CATEGORIES[1].image, alt: 'Creamy homemade peanut butter' },
+  { src: STITCH_CATEGORIES[4].image, alt: 'Roasted makhana and seed mix' },
+  { src: INGREDIENTS_IMG, alt: 'Whole natural ingredients' },
+];
 
 export default function HomePage() {
   const { addItem } = useCart();
-  const { content: globalContent } = useContent();
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
-  const [content, setContent] = useState<any>(DEFAULT_CONTENT);
-  const [addedProductId, setAddedProductId] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [addedId, setAddedId] = useState<string | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
-  const [newsletterMessage, setNewsletterMessage] = useState<{ text: string; isError?: boolean } | null>(null);
+  const [newsletterMsg, setNewsletterMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    if (globalContent) {
-      setContent((prev: any) => ({
-        ...prev,
-        ...globalContent,
-        brandStory: {
-          ...prev.brandStory,
-          ...(globalContent.brandStory || {}),
-        },
-        curatedCollections: globalContent.curatedCollections || DEFAULT_CURATED_COLLECTIONS,
-        productSpotlight: globalContent.productSpotlight || DEFAULT_PRODUCT_SPOTLIGHT,
-        testimonials: globalContent.testimonials || DEFAULT_TESTIMONIALS,
-        newsletter: {
-          ...prev.newsletter,
-          ...(globalContent.newsletter || {}),
-        },
-      }));
-    }
-  }, [globalContent]);
-
-  useEffect(() => {
-    async function loadDynamicStorefrontData() {
-      try {
-        const prodRes = await fetch(`/api/products?active=true&t=${Date.now()}`, { cache: 'no-store' });
-        const prodData = await prodRes.json();
-
-        if (prodData.success && prodData.data?.length > 0) {
+    fetch(`/api/products?active=true&t=${Date.now()}`, { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.success && data.data?.length > 0) {
           setProducts(
-            prodData.data.map((p: any) => ({
+            data.data.map((p: any) => ({
               ...p,
               category: p.categorySlug || p.category,
               reviews: p.reviewCount || p.reviews || 0,
@@ -78,571 +100,587 @@ export default function HomePage() {
             }))
           );
         }
-      } catch (err) {
-        console.error('Storefront dynamic fetch error:', err);
-      }
-    }
-
-    loadDynamicStorefrontData();
+      })
+      .catch(() => {});
   }, []);
 
-  const featuredProducts =
-    products.filter((p) => p.isFeatured || p.featured).length > 0
-      ? products.filter((p) => p.isFeatured || p.featured).slice(0, 8)
-      : products.slice(0, 8);
-  const heroBestseller =
-    products.find((p) => p.isBestSeller || p.id === 'protein-ladoo' || p.slug === 'protein-ladoo' || p.id === 'dry-fruit-ladoo') ||
-    products[0] ||
-    INITIAL_PRODUCTS[0];
+  const displayedProducts = (() => {
+    if (activeCategory === 'all') return products.slice(0, 4);
+    const matches = products.filter(
+      (p) => (p.categorySlug || p.category || '').toLowerCase() === activeCategory.toLowerCase()
+    );
+    return (matches.length > 0 ? matches : products).slice(0, 4);
+  })();
 
-  const handleAddToCart = (product: Product) => {
-    if (product.stockQuantity === 0) return;
-    addItem(product, 1);
-    setAddedProductId(product.id);
-    setTimeout(() => setAddedProductId(null), 2400);
+  const handleCategoryClick = (slug: string) => {
+    setActiveCategory(slug);
+    const targetId = window.matchMedia('(max-width: 767px)').matches
+      ? 'mobile-bestsellers'
+      : 'bestsellers';
+    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+  const handleAddToCart = (product: Product) => {
+    addItem(product, 1);
+    setAddedId(product.id);
+    setTimeout(() => setAddedId(null), 900);
+  };
+
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newsletterEmail) return;
+    if (!newsletterEmail.trim()) return;
     try {
-      setNewsletterSubmitting(true);
-      setNewsletterMessage(null);
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: newsletterEmail }),
+        body: JSON.stringify({ email: newsletterEmail.trim() }),
       });
       const data = await res.json();
       if (data.success) {
-        setNewsletterMessage({ text: data.message || '✓ Thank you for subscribing to Nutri Ghar!' });
+        setNewsletterMsg('Subscribed ✓');
         setNewsletterEmail('');
-      } else {
-        setNewsletterMessage({ text: data.error || 'Failed to subscribe. Please try again.', isError: true });
+        setTimeout(() => setNewsletterMsg(null), 2500);
       }
     } catch {
-      setNewsletterMessage({ text: '✓ Thank you for joining Nutri Ghar wellness notes!' });
-      setNewsletterEmail('');
-    } finally {
-      setNewsletterSubmitting(false);
-      setTimeout(() => setNewsletterMessage(null), 6000);
+      // ignore
     }
   };
 
   return (
-    <div className="bg-[#FAF7F2] text-[#1C1917] overflow-x-hidden selection:bg-[#EAE0D2] selection:text-[#1E382B]">
-      
-      {/* ========================================================
-          1. HERO CAROUSEL (Interactive Movable Slider Bar)
-      ======================================================== */}
-      <HeroCarousel />
+    <div className="min-h-screen flex flex-col">
+      <div className="md:hidden">
+        <section className="bg-light-surface-container-low px-md py-lg flex flex-col gap-md">
+          <div className="overflow-hidden rounded-xl aspect-video shadow-sm">
+            <img
+              src={STITCH_HERO_IMAGE}
+              alt="Nutrighar homemade pantry spread"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col gap-sm">
+            <span className="w-fit px-3 py-0.5 rounded-full bg-light-surface-container font-label text-label-sm text-light-secondary">
+              Homemade • No Refined Sugar
+            </span>
+            <h1 className="font-display text-display-lg-mobile text-light-on-surface text-balance">
+              Good Food. Made at Home. <span className="text-light-primary">Made with Love.</span>
+            </h1>
+            <p className="text-body-md text-light-on-surface-variant">
+              Wholesome dry fruit laddus, stone-ground nut butters, and traditional recipes prepared in small batches.
+            </p>
+            <a
+              href="#mobile-bestsellers"
+              className="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg text-center hover:bg-light-primary-container transition-colors duration-150"
+            >
+              Shop Bestsellers
+            </a>
+          </div>
+        </section>
 
+        <section className="px-md pt-lg flex flex-col gap-sm">
+          <h2 className="font-title text-title-md text-light-on-surface">Shop by Category</h2>
+          <div className="flex items-center gap-xs overflow-x-auto pb-xs no-scrollbar" aria-label="Shop by category">
+            {MOBILE_HOME_CATEGORIES.map((category) => (
+              <button
+                key={category.filterKey}
+                type="button"
+                onClick={() => handleCategoryClick(category.filterKey)}
+                aria-pressed={activeCategory === category.filterKey}
+                className={`shrink-0 px-md py-1.5 rounded-full border font-label text-label-sm whitespace-nowrap transition-colors duration-150 ${
+                  activeCategory === category.filterKey
+                    ? 'bg-light-secondary border-light-secondary text-light-on-secondary'
+                    : 'bg-light-surface-container-low border-light-outline-variant text-light-on-surface'
+                }`}
+              >
+                {category.title}
+              </button>
+            ))}
+          </div>
+        </section>
 
-      {/* ========================================================
-          2. TRUST STRIP (Clean, Spacious & Minimal)
-      ======================================================== */}
-      <section className="border-y border-[#E8E1D7] bg-[#F6F1EA] py-5 sm:py-8">
-        <div className="w-full max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-8">
-            
-            <div className="flex items-center gap-2.5 sm:gap-3 group">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border border-[#E8E1D7] flex items-center justify-center text-[#4E652B] shrink-0 shadow-2xs">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div>
-                <h4 className="font-serif text-xs sm:text-base font-semibold text-[#1C1917]">Freshly Made</h4>
-                <p className="text-[10px] sm:text-xs text-[#6B635B] font-light">Small weekly batches</p>
-              </div>
+        <section id="mobile-bestsellers" className="px-md pt-lg flex flex-col gap-md">
+          <div className="flex items-center justify-between gap-sm">
+            <h2 className="font-headline text-headline-lg-mobile text-light-on-surface">Bestsellers</h2>
+            <Link href="/products" className="shrink-0 font-label text-label-sm text-light-primary">
+              View All »
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-sm items-stretch">
+            {displayedProducts.map((product) => (
+              <article
+                key={product.id}
+                className="min-w-0 h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-sm flex flex-col justify-between gap-sm"
+              >
+                <Link href={`/products/${product.id}`} className="flex min-w-0 flex-col gap-xs">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full aspect-square object-cover rounded-lg"
+                  />
+                  <h3 className="font-title text-title-md text-light-on-surface line-clamp-2">
+                    {product.name}
+                  </h3>
+                  <p className="text-label-sm text-light-on-surface-variant tabular-nums">
+                    {product.weight || '500g'}
+                  </p>
+                </Link>
+                <div className="flex items-center justify-between gap-xs pt-xs">
+                  <span className="font-label text-label-lg text-light-secondary tabular-nums">
+                    ₹{product.price}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleAddToCart(product)}
+                    aria-label={`${addedId === product.id ? 'Added' : 'Add'} ${product.name} to cart`}
+                    className="shrink-0 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-150"
+                  >
+                    {addedId === product.id ? 'Added ✓' : 'Add'}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="px-md pt-lg pb-lg">
+          <div className="rounded-xl bg-light-surface-container p-md flex items-center gap-md">
+            <img
+              src={STORY_IMG_1}
+              alt="Home kitchen preparation"
+              className="w-20 h-20 rounded-lg object-cover shrink-0"
+            />
+            <div className="flex flex-col gap-xs">
+              <h2 className="font-title text-title-md text-light-secondary">From Arpita’s Kitchen</h2>
+              <p className="text-body-md text-light-on-surface-variant">
+                Slow-roasted in small batches without preservatives.
+              </p>
             </div>
+          </div>
+        </section>
+      </div>
 
-            <div className="flex items-center gap-2.5 sm:gap-3 group">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border border-[#E8E1D7] flex items-center justify-center text-[#4E652B] shrink-0 shadow-2xs">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
-                </svg>
-              </div>
-              <div>
-                <h4 className="font-serif text-xs sm:text-base font-semibold text-[#1C1917]">Pure A2 Desi Ghee</h4>
-                <p className="text-[10px] sm:text-xs text-[#6B635B] font-light">Zero palm oil or maida</p>
-              </div>
+      {/* C. Hero Section */}
+      <section className="relative hidden bg-light-surface-container-low overflow-hidden md:block">
+        <div className="max-w-7xl mx-auto px-xl py-2xl lg:py-3xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div className="lg:col-span-5 flex flex-col gap-lg z-10">
+            <span className="inline-flex items-center gap-xs w-fit px-3.5 py-1 rounded-full bg-light-surface-container font-label text-label-sm text-light-secondary">
+              <span className="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">spa</span>
+              Small-Batch Home Kitchen • Honest Ingredients
+            </span>
+
+            <h1 className="font-display text-display-lg text-light-on-surface text-balance">
+              Good Food. Made at Home. <span className="text-light-primary">Made with Love.</span>
+            </h1>
+
+            <p className="text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              Discover wholesome homemade goodness, prepared in small batches using carefully selected ingredients.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-md pt-xs">
+              <a
+                href="#bestsellers"
+                className="inline-flex items-center justify-center gap-sm px-xl py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-150 shadow-sm"
+              >
+                <span>Shop Bestsellers</span>
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a
+                href="#our-story"
+                className="inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-secondary font-label text-label-lg hover:bg-light-surface-container transition-colors duration-150"
+              >
+                <span>Explore Our Kitchen</span>
+              </a>
             </div>
+          </div>
 
-            <div className="flex items-center gap-2.5 sm:gap-3 group">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border border-[#E8E1D7] flex items-center justify-center text-[#4E652B] shrink-0 shadow-2xs">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
-                </svg>
-              </div>
-              <div>
-                <h4 className="font-serif text-xs sm:text-base font-semibold text-[#1C1917]">Homemade Care</h4>
-                <p className="text-[10px] sm:text-xs text-[#6B635B] font-light">Slow-cooked recipes</p>
-              </div>
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden rounded-xl bg-light-surface-container-lowest shadow-md">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={STITCH_HERO_IMAGE}
+                alt="Nutrighar homemade dry fruit laddus, stone-ground peanut butter, chyawanprash, and turmeric in a sunlit kitchen"
+                className="w-full h-80 lg:h-[460px] object-cover"
+              />
             </div>
-
-            <div className="flex items-center gap-2.5 sm:gap-3 group">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white border border-[#E8E1D7] flex items-center justify-center text-[#4E652B] shrink-0 shadow-2xs">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25V3.75m0 0H7.5A2.25 2.25 0 005.25 6v7.5" />
-                </svg>
-              </div>
-              <div>
-                <h4 className="font-serif text-xs sm:text-base font-semibold text-[#1C1917]">Safe Doorstep Transit</h4>
-                <p className="text-[10px] sm:text-xs text-[#6B635B] font-light">Sealed fresh packaging</p>
-              </div>
-            </div>
-
           </div>
         </div>
       </section>
 
-
-      {/* ========================================================
-          3. CATEGORY SHOWCASE GRID (4 Clean Visual Category Cards)
-      ======================================================== */}
-      <section id="collections" className="py-12 sm:py-24 w-full max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-3">
+      {/* D. Shop by Category */}
+      <section id="categories" className="hidden max-w-7xl w-full mx-auto px-xl pt-3xl pb-xl md:block">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-sm mb-xl">
           <div>
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#9C5838] block mb-1">
-              {content?.curatedCollections?.eyebrow || 'Curated Collections'}
-            </span>
-            <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl text-[#1C1917] tracking-tight mb-8">
-              {content?.curatedCollections?.heading || 'Pure Food For Everyday Living'}
-            </h2>
+            <span className="font-label text-label-sm uppercase tracking-widest text-light-primary">Curated Pantry</span>
+            <h2 className="font-headline text-headline-lg text-light-on-surface mt-xs">Shop by Category</h2>
           </div>
-          <p className="text-xs sm:text-base text-[#6B635B] max-w-md font-light">
-            {content?.curatedCollections?.description || 'From handcrafted ghee mithais to stone-ground peanut butters, explore wholesome nutrition crafted for your family.'}
-          </p>
+          <Link href="/products" className="inline-flex items-center gap-xs font-label text-label-sm text-light-primary hover:underline">
+            <span>View All Categories</span>
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </Link>
         </div>
 
-        {/* Dynamic Category Cards Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 mt-4">
-          {(content?.curatedCollections?.cards || DEFAULT_CURATED_COLLECTIONS.cards).map((card: any) => (
-            <Link
-              key={card.id || card.title}
-              href={`/products?category=${encodeURIComponent(card.categorySlug || 'all')}`}
-              className="group bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-[#4E652B]/50 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-lg">
+          {STITCH_CATEGORIES.map((cat) => (
+            <button
+              key={cat.title}
+              type="button"
+              onClick={() => handleCategoryClick(cat.filterKey)}
+              className="category-card group text-left cursor-pointer"
             >
-              <div className="relative h-44 sm:h-48 md:h-52 w-full bg-[#EBE2D5] overflow-hidden shrink-0">
-                <Image
-                  src={card.image}
-                  alt={card.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 640px) 50vw, 25vw"
+              <div className="overflow-hidden rounded-xl aspect-square bg-light-surface-container-low mb-sm shadow-sm group-hover:shadow-md transition-shadow duration-150">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={cat.image}
+                  alt={cat.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                 />
-                {card.tag && (
-                  <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 bg-white/95 backdrop-blur-xs text-[#9C5838] text-[9px] sm:text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-xs">
-                    {card.tag}
-                  </div>
-                )}
               </div>
-              <div className="p-4 sm:p-5 pb-5 sm:pb-6 flex flex-col justify-between flex-1">
-                <div>
-                  <h3 className="font-serif text-base sm:text-xl font-normal text-[#1C1917] group-hover:text-[#4E652B] transition-colors mb-1.5">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs text-[#6B635B] font-light leading-relaxed line-clamp-2">
-                    {card.description}
-                  </p>
-                </div>
-                <div className="pt-3.5 sm:pt-4 mt-3 border-t border-stone-100 flex items-center justify-between text-xs sm:text-sm font-bold text-[#4E652B] group-hover:text-[#2A4F3C] pb-1">
-                  <span>Explore Collection</span>
-                  <span className="text-sm group-hover:translate-x-1.5 transition-transform">→</span>
-                </div>
-              </div>
-            </Link>
+              <h3 className="font-title text-label-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-150">
+                {cat.title}
+              </h3>
+              <p className="text-label-sm text-light-on-surface-variant mt-xs">{cat.subtitle}</p>
+            </button>
           ))}
         </div>
       </section>
 
-
-      {/* ========================================================
-          4. BESTSELLERS PRODUCT GRID ("Made for Everyday Goodness")
-      ======================================================== */}
-      <section id="bestsellers" className="py-10 sm:py-20 bg-[#F4EFEA] border-y border-[#E8E1D7]">
-        <div className="w-full max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-12 gap-3">
-            <div>
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#9C5838] block mb-1">
-                Fresh From The Kitchen
-              </span>
-              <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl text-[#1C1917] tracking-tight mb-8">
-                Made for Everyday Goodness
-              </h2>
-            </div>
-            <Link
-              href="/products"
-              className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#4E652B] hover:text-[#3D5021] inline-flex items-center gap-1.5 transition-colors"
-            >
-              <span>View All Products</span>
-              <span>→</span>
-            </Link>
+      {/* E. Bestselling Products */}
+      <section id="bestsellers" className="hidden max-w-7xl w-full mx-auto px-xl py-2xl md:block">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-sm mb-xl">
+          <div>
+            <span className="font-label text-label-sm uppercase tracking-widest text-light-primary">Kitchen Favorites</span>
+            <h2 className="font-headline text-headline-lg text-light-on-surface mt-xs">Bestselling Products</h2>
+            <p className="text-body-md text-light-on-surface-variant mt-xs">
+              Prepared fresh in small batches with whole, honest ingredients.
+            </p>
           </div>
-
-          {/* Product Cards Grid: 2 columns on Mobile, 3 on Tablet, 4 on Desktop */}
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 mt-4">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-
+          <button
+            type="button"
+            onClick={() => setActiveCategory('all')}
+            className="w-fit px-md py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-secondary hover:bg-light-surface-container transition-colors duration-150 cursor-pointer"
+          >
+            Show All Products
+          </button>
         </div>
-      </section>
 
-
-      {/* ========================================================
-          5. BRAND STORY & CRAFT (Artisanal Kitchen Split)
-      ======================================================== */}
-      <section id="story" className="py-20 lg:py-28 w-full max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* Left: Lifestyle Kitchen Visual */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative h-[420px] sm:h-[500px] rounded-3xl overflow-hidden shadow-2xl bg-[#EBE2D5] border border-stone-200">
-              <Image
-                src={content.brandStory.storyImage}
-                alt="Homemade kitchen preparation and authentic Indian cooking craft"
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-              
-              <div className="absolute bottom-6 left-6 right-6 p-5 sm:p-6 rounded-2xl bg-[#FAF7F2]/95 backdrop-blur-md border border-[#E8E1D7]">
-                <p className="font-serif text-base sm:text-lg text-[#1C1917] italic leading-snug">
-                  {content.brandStory.quote}
-                </p>
-                <p className="text-[11px] uppercase tracking-widest text-[#9C5838] font-bold mt-2">
-                  The Nutri Ghar Philosophy
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Narrative Story */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFE8DE] text-[#9C5838] text-xs font-bold tracking-[0.2em] uppercase">
-              {content.brandStory.eyebrow}
-            </div>
-
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1C1917] font-normal leading-tight tracking-tight">
-              {content.brandStory.heading} <br />
-              <span className="italic font-serif text-[#1E382B]">{content.brandStory.headingItalic}</span>
-            </h2>
-
-            <div className="space-y-4 text-[#6B635B] text-sm sm:text-base font-light leading-relaxed">
-              <p>{content.brandStory.paragraph1}</p>
-              <p>{content.brandStory.paragraph2}</p>
-              <p>{content.brandStory.paragraph3}</p>
-            </div>
-
-            <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-              <Link
-                href="/about"
-                className="px-8 py-3.5 rounded-full bg-[#1E382B] hover:bg-[#2A4F3C] text-[#FAF7F2] text-xs sm:text-sm font-bold tracking-wider uppercase inline-flex items-center gap-2 shadow-sm transition-all"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+          {displayedProducts.map((product) => {
+            const discountPct =
+              product.originalPrice && product.originalPrice > product.price
+                ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+                : null;
+            return (
+              <article
+                key={product.id}
+                className="product-card group h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-150 flex flex-col"
               >
-                <span>Discover Our Story</span>
-                <span>→</span>
-              </Link>
-              
-              <div className="flex items-center gap-2 text-xs text-[#1C1917] font-semibold">
-                <span className="w-2 h-2 rounded-full bg-[#4E652B]" />
-                Small-Batch Artisanal Production
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* ========================================================
-          6. WHY CHOOSE NUTRI GHAR (Brand Manifesto & Visual Showcase)
-      ======================================================== */}
-      <section className="py-16 sm:py-24 bg-[#F4EFEA] border-y border-[#E8E1D7]">
-        <div className="w-full max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
-            {/* Infographic Visual Showcase */}
-            <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white group hover:scale-[1.01] transition-transform">
-                <div className="relative w-full aspect-square">
-                  <Image
-                    src="/images/nutrighar-infographic.png"
-                    alt="Nutri Ghar Brand Values & Purity Checklist"
-                    fill
-                    className="object-contain"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                <Link href={`/products/${product.id}`} className="relative overflow-hidden block">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-200"
                   />
-                </div>
-              </div>
-            </div>
-
-            {/* Purity Highlights */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFE8DE] text-[#4E652B] text-xs font-bold tracking-[0.2em] uppercase">
-                Zero Compromise Standard
-              </div>
-
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1C1917] leading-tight">
-                Made at Home. <br />
-                <span className="italic font-serif text-[#1E382B]">Made with Purpose.</span>
-              </h2>
-
-              <p className="text-[#6B635B] text-sm sm:text-base font-light leading-relaxed">
-                Nutri Ghar brings you wholesome, nutritious, and authentic products made with the goodness of nature. Real ingredients, real taste, real care.
-              </p>
-
-              <div className="grid grid-cols-2 gap-4 pt-1">
-                <div className="p-4 rounded-2xl bg-white border border-stone-200 shadow-2xs">
-                  <span className="text-xl block mb-1">🚫</span>
-                  <strong className="text-sm text-stone-900 block font-bold">No Palm Oil &amp; Maida</strong>
-                  <span className="text-xs text-stone-500 font-light">100% whole grain purity</span>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-white border border-stone-200 shadow-2xs">
-                  <span className="text-xl block mb-1">🍯</span>
-                  <strong className="text-sm text-stone-900 block font-bold">No White Sugar</strong>
-                  <span className="text-xs text-stone-500 font-light">Jaggery &amp; honey only</span>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-white border border-stone-200 shadow-2xs">
-                  <span className="text-xl block mb-1">🥜</span>
-                  <strong className="text-sm text-stone-900 block font-bold">Stone-Ground Daily</strong>
-                  <span className="text-xs text-stone-500 font-light">Pure roasted peanuts</span>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-white border border-stone-200 shadow-2xs">
-                  <span className="text-xl block mb-1">✨</span>
-                  <strong className="text-sm text-stone-900 block font-bold">Fresh On Order</strong>
-                  <span className="text-xs text-stone-500 font-light">Small batch craft</span>
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1E382B] hover:bg-[#2A4F3C] text-white text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition-all"
-                >
-                  <span>Read Full Brand Manifesto</span>
-                  <span>→</span>
+                  <span
+                    className={`absolute top-3 left-3 px-3 py-1 rounded-full font-label text-label-sm ${
+                      product.isBestSeller || product.featured
+                        ? 'bg-light-secondary text-light-on-secondary'
+                        : 'bg-light-surface-container text-light-secondary'
+                    }`}
+                  >
+                    {product.isBestSeller || product.featured ? 'Bestseller' : 'Fresh Batch'}
+                  </span>
                 </Link>
-              </div>
-            </div>
-
-          </div>
+                <div className="p-lg flex-1 flex flex-col justify-between gap-md">
+                  <div>
+                    <div className="flex items-center justify-between text-label-sm text-light-on-surface-variant mb-xs">
+                      <span>{product.weight || '500g Box'}</span>
+                      <span className="text-light-on-surface-variant">★ {product.rating || '4.8'}</span>
+                    </div>
+                    <Link href={`/products/${product.id}`}>
+                      <h3 className="font-title text-title-md text-light-on-surface hover:text-light-primary">
+                        {product.name}
+                      </h3>
+                    </Link>
+                    <p className="text-body-md text-light-on-surface-variant mt-xs line-clamp-2">
+                      {product.description}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-sm border-t border-light-outline-variant/60">
+                    <div className="flex items-baseline gap-xs">
+                      <span className="font-title text-title-lg text-light-on-surface tabular-nums">
+                        ₹{product.price}
+                      </span>
+                      {product.originalPrice && product.originalPrice > product.price && (
+                        <>
+                          <span className="text-label-sm text-light-on-surface-variant line-through tabular-nums">
+                            ₹{product.originalPrice}
+                          </span>
+                          {discountPct && (
+                            <span className="text-label-sm text-light-tertiary font-semibold">{discountPct}% OFF</span>
+                          )}
+                        </>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleAddToCart(product)}
+                      className="px-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-150 cursor-pointer"
+                    >
+                      {addedId === product.id ? 'Added ✓' : 'Add to Cart'}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-
-      {/* ========================================================
-          7. SIGNATURE SPOTLIGHT (Protein Power Ladoo Feature)
-      ======================================================== */}
-      <section className="py-16 sm:py-24 w-full max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#FAF7F2] rounded-3xl border border-[#E8E1D7] p-6 sm:p-10 lg:p-14 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
-            {/* Left: Product Feature Photo */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative h-[340px] sm:h-[440px] rounded-2xl overflow-hidden bg-[#EBE2D5] border border-stone-200">
-                <Image
-                  src={content?.productSpotlight?.image || DEFAULT_PRODUCT_SPOTLIGHT.image}
-                  alt={content?.productSpotlight?.heading || 'Protein Power Ladoo'}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-                <div className="absolute top-4 left-4 bg-[#9C5838] text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full shadow-sm">
-                  {content?.productSpotlight?.tag || 'Signature Feature'}
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Detailed Story & Macros */}
-            <div className="lg:col-span-6 space-y-5">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#9C5838] block mb-1.5">
-                  {content?.productSpotlight?.eyebrow || 'PRODUCT SPOTLIGHT'}
-                </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1C1917] leading-tight">
-                  {content?.productSpotlight?.heading || 'Protein Power Ladoo'}
-                </h2>
-                <p className="font-serif italic text-lg text-[#1E382B] mt-1">
-                  {content?.productSpotlight?.headingItalic || 'Traditional Taste. Modern Nutrition.'}
-                </p>
-              </div>
-
-              <p className="text-[#6B635B] text-sm sm:text-base font-light leading-relaxed">
-                {content?.productSpotlight?.description || 'Reimagining India\'s timeless post-meal sweet as an everyday functional superfood. Handcrafted with clean protein, stone-ground oats, roasted California almonds, and 100% pure desi cow ghee.'}
-              </p>
-
-              {/* Key Highlights */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3 border-y border-[#E8E1D7]">
-                <div>
-                  <span className="font-serif text-2xl font-bold text-[#1E382B]">
-                    {content?.productSpotlight?.protein || '12g'}
-                  </span>
-                  <span className="text-xs text-[#6B635B] block font-light">Clean Protein</span>
-                </div>
-                <div>
-                  <span className="font-serif text-2xl font-bold text-[#1E382B]">
-                    {content?.productSpotlight?.sugar || '0g'}
-                  </span>
-                  <span className="text-xs text-[#6B635B] block font-light">Refined Sugar</span>
-                </div>
-                <div>
-                  <span className="font-serif text-2xl font-bold text-[#1E382B]">
-                    {content?.productSpotlight?.ghee || '100%'}
-                  </span>
-                  <span className="text-xs text-[#6B635B] block font-light">Pure Desi Ghee</span>
-                </div>
-                <div>
-                  <span className="font-serif text-2xl font-bold text-[#1E382B]">
-                    {content?.productSpotlight?.freshness || 'Weekly'}
-                  </span>
-                  <span className="text-xs text-[#6B635B] block font-light">Batches</span>
-                </div>
-              </div>
-
-              {/* Purchase CTA */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-                <div>
-                  <span className="text-xs text-[#6B635B] block font-light">
-                    {content?.productSpotlight?.priceNote || 'Price per 400g Box'}
-                  </span>
-                  <span className="font-serif text-2xl sm:text-3xl font-bold text-[#1E382B]">
-                    ₹{content?.productSpotlight?.price || 349}
-                  </span>
-                </div>
-
-                <button
-                  onClick={() => {
-                    const spotlightProd = products.find(p => p.id === 'dry-fruit-ladoo' || p.slug === 'dry-fruit-ladoo' || p.id === 'protein-ladoo') || heroBestseller;
-                    handleAddToCart({
-                      ...spotlightProd,
-                      price: content?.productSpotlight?.price || spotlightProd.price,
-                      name: content?.productSpotlight?.heading || spotlightProd.name,
-                      image: content?.productSpotlight?.image || spotlightProd.image,
-                    });
-                  }}
-                  className={`px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-md cursor-pointer ${
-                    addedProductId === (heroBestseller.id || 'dry-fruit-ladoo')
-                      ? 'bg-[#2A4F3C] text-white'
-                      : 'bg-[#4E652B] hover:bg-[#3D5021] text-white'
-                  }`}
-                >
-                  {addedProductId === (heroBestseller.id || 'dry-fruit-ladoo') ? '✓ Added To Cart' : (content?.productSpotlight?.buttonText ? `${content.productSpotlight.buttonText} — ₹${content?.productSpotlight?.price || 349}` : `Add to Cart — ₹${content?.productSpotlight?.price || 349}`)}
-                </button>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-
-      {/* ========================================================
-          8. CUSTOMER LOVE & TESTIMONIALS (Clean Centered Layout)
-      ======================================================== */}
-      <section className="py-16 sm:py-24 bg-[#F6F1EA] border-y border-[#E8E1D7]">
-        <div className="w-full max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#9C5838] block mb-2">
-              {content?.testimonials?.eyebrow || 'VERIFIED EXPERIENCES'}
+      {/* F. Why Choose Nutrighar? */}
+      <section id="why-nutrighar" className="bg-light-surface-container-low border-y border-light-outline-variant py-2xl px-xl">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-xl">
+            <span className="font-label text-label-sm uppercase tracking-wider text-light-primary">
+              Our Kitchen Standards
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#1C1917] tracking-tight">
-              {content?.testimonials?.heading || 'Loved Across Indian Homes'}
-            </h2>
+            <h2 className="font-headline text-headline-lg text-light-on-surface mt-xs">Why Choose Nutrighar?</h2>
+            <p className="text-body-md text-light-on-surface-variant mt-xs">
+              Simple, honest home-kitchen practices you can trust every day.
+            </p>
           </div>
 
-          {/* Testimonial Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {(content?.testimonials?.items || DEFAULT_TESTIMONIALS.items).map((item: any) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-md">
+            {[
+              { icon: 'favorite', title: 'Homemade with Care', desc: 'Prepared in a clean home kitchen using traditional methods.' },
+              { icon: 'spa', title: 'Selected Ingredients', desc: 'Whole nuts, dates, spices, and ghee handpicked for quality.' },
+              { icon: 'skillet', title: 'Small-Batch Prep', desc: 'Cooked and packed in small batches rather than bulk factory runs.' },
+              { icon: 'visibility', title: 'Honest Labels', desc: 'Every jar lists exactly what goes inside—no hidden fillers.' },
+              { icon: 'verified', title: 'Freshness & Quality', desc: 'Sealed cleanly right after preparation to lock in natural aroma.' },
+            ].map((item) => (
               <div
-                key={item.id || item.name}
-                className="bg-white p-6 sm:p-7 rounded-2xl border border-stone-200 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow"
+                key={item.title}
+                className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-md flex flex-col gap-xs"
               >
-                <div className="space-y-3">
-                  <div className="flex gap-1 text-amber-500 text-xs">
-                    {'★'.repeat(item.rating || 5)}
-                  </div>
-                  <p className="font-serif text-sm sm:text-base text-[#1C1917] leading-relaxed italic font-normal">
-                    “{item.review}”
-                  </p>
-                </div>
-                <div className="pt-3.5 border-t border-stone-100">
-                  <div className="font-bold text-xs text-[#1C1917]">{item.name}</div>
-                  <div className="text-[11px] text-[#6B635B] font-light mt-0.5">
-                    {item.location ? `${item.location} • ` : ''}{item.product}
-                  </div>
-                </div>
+                <span className="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <h3 className="font-title text-label-lg text-light-on-surface">{item.title}</h3>
+                <p className="text-body-md text-light-on-surface-variant text-balance">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* G. Our Kitchen Story */}
+      <section id="our-story" className="max-w-7xl w-full mx-auto px-xl py-3xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div className="lg:col-span-6 grid grid-cols-12 gap-md items-end">
+            <div className="col-span-8 overflow-hidden rounded-xl shadow-md">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={STORY_IMG_1}
+                alt="Roasting almonds and cashews in a brass kadhai inside the Nutrighar home kitchen"
+                className="w-full h-80 lg:h-96 object-cover"
+              />
+            </div>
+            <div className="col-span-4 overflow-hidden rounded-xl shadow-md">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={STORY_IMG_2}
+                alt="Homemade pantry jars prepared in small batches"
+                className="w-full h-60 lg:h-72 object-cover"
+              />
+            </div>
+          </div>
 
-      {/* ========================================================
-          9. STAY CONNECTED / NEWSLETTER (Clean Centered Banner)
-      ======================================================== */}
-      <section className="py-20 lg:py-24 bg-[#EFE8DE] border-t border-[#E8E1D7]">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center justify-center space-y-4">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#9C5838] block">
-            STAY CONNECTED
-          </span>
-
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1C1917] font-normal tracking-tight leading-tight">
-            {content.newsletter.heading}
-          </h2>
-
-          <p className="text-[#6B635B] text-sm sm:text-base font-light max-w-lg mx-auto leading-relaxed">
-            {content.newsletter.description}
-          </p>
-
-          <div className="pt-2 w-full max-w-md mx-auto">
-            <form onSubmit={handleNewsletterSubmit} className="space-y-3 flex flex-col items-center">
-              <div className="w-full flex flex-col sm:flex-row items-center gap-2 bg-white p-1.5 rounded-full border border-stone-300 shadow-sm focus-within:border-[#1E382B] transition-all">
-                <input
-                  type="email"
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  required
-                  disabled={newsletterSubmitting}
-                  className="w-full sm:flex-1 px-4 py-2.5 bg-transparent text-xs sm:text-sm text-[#1C1917] placeholder:text-stone-400 focus:outline-none text-center sm:text-left"
-                />
-                <button
-                  type="submit"
-                  disabled={newsletterSubmitting}
-                  className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#1E382B] text-white hover:bg-[#2A4F3C] text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shrink-0 disabled:opacity-50"
-                >
-                  {newsletterSubmitting ? 'Subscribing...' : 'Subscribe'}
-                </button>
+          <div className="lg:col-span-6 flex flex-col gap-md">
+            <span className="font-label text-label-sm uppercase tracking-widest text-light-tertiary">
+              Our Kitchen Story
+            </span>
+            <h2 className="font-headline text-headline-lg text-light-on-surface text-balance">
+              From Our Home Kitchen to Your Home.
+            </h2>
+            <p className="text-body-lg text-light-on-surface-variant text-pretty">
+              Nutrighar began at our family stove—roasting dry fruits slowly in a brass kadhai, stone-grinding peanuts, and sun-drying whole spices the way Indian mothers have done for generations.
+            </p>
+            <p className="text-body-md text-light-on-surface-variant text-pretty">
+              Every jar and box is still prepared personally in small weekly batches with clean utensils, measured home recipes, and whole ingredients you can recognize by name.
+            </p>
+            <div className="pt-xs grid grid-cols-1 sm:grid-cols-2 gap-sm">
+              <div className="px-md py-sm rounded-xl bg-light-surface-container">
+                <p className="font-title text-label-lg text-light-secondary">Made by Our Family Kitchen</p>
+                <p className="text-label-sm text-light-on-surface-variant mt-xs">Founder Note • Personal Small-Batch Care</p>
               </div>
-              
-              {newsletterMessage && (
-                <p className={`text-xs font-bold py-2 px-4 rounded-xl border text-center animate-fadeIn ${
-                  newsletterMessage.isError
-                    ? 'text-rose-800 bg-rose-50 border-rose-200'
-                    : 'text-emerald-800 bg-emerald-50 border-emerald-200'
-                }`}>
-                  {newsletterMessage.text}
-                </p>
-              )}
-
-              <p className="text-[11px] text-stone-500 font-light text-center">
-                {content.newsletter.promoNote}
-              </p>
-            </form>
+              <div className="px-md py-sm rounded-xl bg-light-surface-container">
+                <p className="font-title text-label-lg text-light-secondary">Homemade • Wholesome • Hygienic</p>
+                <p className="text-label-sm text-light-on-surface-variant mt-xs">Packed fresh after every batch cools</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
+      {/* H. Explore Our Ingredients & Kitchen Transparency */}
+      <section id="ingredients" className="bg-light-surface-container py-3xl px-xl">
+        <div className="max-w-7xl mx-auto flex flex-col gap-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+            <div className="lg:col-span-5 flex flex-col gap-md">
+              <span className="font-label text-label-sm uppercase tracking-widest text-light-primary">
+                Honest Ingredient Transparency
+              </span>
+              <h2 className="font-headline text-headline-lg text-light-on-surface">Explore Our Ingredients</h2>
+              <p className="text-body-md text-light-on-surface-variant">
+                What you see on the kitchen counter is what goes into your jar—whole nuts, natural sweeteners, spices, and pure ghee.
+              </p>
+              <div className="overflow-hidden rounded-xl bg-light-surface-container-lowest shadow-md mt-xs">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={INGREDIENTS_IMG}
+                  alt="Whole almonds, cashews, dates, peanuts, turmeric roots, and pure ghee"
+                  className="w-full h-56 object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-md">
+              {[
+                { name: 'Almonds', desc: 'Slow-roasted whole almonds for crunch and natural protein.' },
+                { name: 'Cashews', desc: 'Whole creamy cashews toasted lightly in small batches.' },
+                { name: 'Dates', desc: 'Soft deseeded dates used as a natural binder and sweetener.' },
+                { name: 'Peanuts', desc: 'Selected roasted peanuts stone-ground into nut butter.' },
+                { name: 'Whole Spices', desc: 'Sun-dried turmeric roots, cardamom, and traditional spices.' },
+                { name: 'Pure Ghee', desc: 'Traditional ghee used in laddus and heirloom recipes.' },
+              ].map((ing) => (
+                <div key={ing.name} className="rounded-xl bg-light-surface-container-lowest p-md shadow-sm">
+                  <h3 className="font-title text-title-md text-light-on-surface">{ing.name}</h3>
+                  <p className="text-body-md text-light-on-surface-variant mt-xs">{ing.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-md pt-md border-t border-light-outline-variant/60">
+            <div className="rounded-xl bg-light-surface-container-lowest p-lg flex items-start gap-md shadow-sm">
+              <span className="material-symbols-outlined text-[24px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">
+                skillet
+              </span>
+              <div>
+                <h3 className="font-title text-title-md text-light-on-surface">Preparation Details</h3>
+                <p className="text-body-md text-light-on-surface-variant mt-xs">
+                  Dry-roasted slowly in small batches and packed cleanly once cooled—exact batch dates are printed on each label.
+                </p>
+              </div>
+            </div>
+            <div className="rounded-xl bg-light-surface-container-lowest p-lg flex items-start gap-md shadow-sm">
+              <span className="material-symbols-outlined text-[24px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">
+                inventory_2
+              </span>
+              <div>
+                <h3 className="font-title text-title-md text-light-on-surface">Storage Information</h3>
+                <p className="text-body-md text-light-on-surface-variant mt-xs">
+                  Store in an airtight container in a cool, dry place away from direct sunlight. Always use a clean, dry spoon.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* I. Customer Reviews */}
+      <section id="reviews" className="max-w-7xl w-full mx-auto px-xl py-3xl">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-sm mb-xl">
+          <div>
+            <span className="font-label text-label-sm uppercase tracking-widest text-light-primary">
+              Community Feedback
+            </span>
+            <h2 className="font-headline text-headline-lg text-light-on-surface mt-xs">Customer Reviews</h2>
+            <p className="text-body-md text-light-on-surface-variant mt-xs">
+              Genuine customer reviews will appear here as verified orders are delivered.
+            </p>
+          </div>
+          <span className="font-label text-label-sm text-light-on-surface-variant">Verified Buyer Placeholders</span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          {[
+            'Customer review slot reserved for verified Dry Fruit Ladoo feedback.',
+            'Customer review slot reserved for verified Stone-Ground Peanut Butter feedback.',
+            'Customer review slot reserved for verified Traditional Chyawanprash feedback.',
+          ].map((quote) => (
+            <div key={quote} className="rounded-xl bg-light-surface-container-low p-lg flex flex-col justify-between gap-md">
+              <div>
+                <span className="text-label-sm text-light-on-surface-variant">☆☆☆☆☆ • Review Placeholder</span>
+                <p className="text-body-md text-light-on-surface-variant mt-sm italic">“{quote}”</p>
+              </div>
+              <div className="pt-sm border-t border-light-outline-variant/60 flex items-center justify-between">
+                <span className="font-label text-label-sm text-light-on-surface">Verified Buyer</span>
+                <span className="text-label-sm text-light-on-surface-variant">Awaiting Review</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* J. Instagram / Social Media Gallery */}
+      <section id="social" className="max-w-7xl w-full mx-auto px-xl pb-3xl">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-sm mb-xl">
+          <div>
+            <span className="font-label text-label-sm uppercase tracking-widest text-light-primary">
+              From Our Kitchen Feed
+            </span>
+            <h2 className="font-headline text-headline-lg text-light-on-surface mt-xs">Follow @nutrighar2917</h2>
+          </div>
+          <a
+            href="https://instagram.com/nutrighar2917"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-xs font-label text-label-sm text-light-primary hover:underline"
+          >
+            <span>View Instagram</span>
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-md">
+          {SOCIAL_GALLERY.map((item) => (
+            <div key={item.alt} className="overflow-hidden rounded-xl aspect-square shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.src} alt={item.alt} className="w-full h-full object-cover" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* K. Newsletter */}
+      <section className="bg-light-surface-container py-2xl px-xl">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+          <div>
+            <h2 className="font-headline text-headline-md text-light-on-surface">Subscribe to Kitchen Updates</h2>
+            <p className="text-body-md text-light-on-surface-variant mt-xs">
+              Get notified when fresh small batches and seasonal specials are ready.
+            </p>
+          </div>
+          <form onSubmit={handleSubscribe} className="w-full md:w-auto flex flex-col sm:flex-row gap-sm">
+            <input
+              type="email"
+              required
+              value={newsletterEmail}
+              onChange={(e) => setNewsletterEmail(e.target.value)}
+              placeholder="Enter your email address"
+              aria-label="Email address for updates"
+              className="w-full sm:w-72 px-md py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="px-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-150 cursor-pointer"
+            >
+              {newsletterMsg || 'Subscribe'}
+            </button>
+          </form>
+        </div>
+      </section>
     </div>
   );
 }

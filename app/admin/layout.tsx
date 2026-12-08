@@ -134,6 +134,17 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       active: pathname === '/admin/customers',
     },
     {
+      name: 'Coupons & Offers',
+      href: '/admin/coupons',
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6 6h.008v.008H6V6z" />
+        </svg>
+      ),
+      active: pathname === '/admin/coupons',
+    },
+    {
       name: 'Website Content',
       href: '/admin/content',
       icon: (
@@ -156,10 +167,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] flex text-[#1C1917] font-sans antialiased">
+    <div className="min-h-screen bg-[#F7F8F5] flex text-[#111111] font-sans antialiased">
       
-      {/* Desktop Sidebar (Clean, High-Contrast Dark Forest) */}
-      <aside className="hidden lg:flex lg:flex-col w-72 bg-[#112219] text-white flex-shrink-0 z-30 shadow-xl border-r border-[#1E382B]">
+      {/* Desktop Sidebar */}
+      <aside className="hidden lg:flex lg:flex-col w-72 bg-[#1B3B2B] text-white flex-shrink-0 z-30 shadow-xl border-r border-[#4A661B]/30">
         
         {/* Brand Header */}
         <div className="p-6 border-b border-white/10 flex items-center gap-3">

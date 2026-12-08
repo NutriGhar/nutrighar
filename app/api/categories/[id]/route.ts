@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getCategoryById, updateCategory, deleteCategory } from '@/lib/db';
+import { getAdminSession } from '@/lib/auth';
 
 interface RouteParams {
   params: Promise<{ id: string }>;
@@ -36,6 +37,10 @@ export async function GET(request: Request, { params }: RouteParams) {
 // PUT: Update Category
 export async function PUT(request: Request, { params }: RouteParams) {
   try {
+    const admin = await getAdminSession();
+    if (!admin) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401, headers: NO_CACHE_HEADERS });
+    }
     const { id } = await params;
     const body = await request.json();
 
@@ -57,6 +62,10 @@ export async function PUT(request: Request, { params }: RouteParams) {
 // DELETE: Delete Category
 export async function DELETE(request: Request, { params }: RouteParams) {
   try {
+    const admin = await getAdminSession();
+    if (!admin) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401, headers: NO_CACHE_HEADERS });
+    }
     const { id } = await params;
     const deleted = await deleteCategory(id);
 

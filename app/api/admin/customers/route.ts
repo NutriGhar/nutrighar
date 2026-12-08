@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { getOrders, getSubscribers } from '@/lib/db';
+import { getAdminSession } from '@/lib/auth';
 
 export interface AdminCustomerRecord {
   id: string;
@@ -20,6 +21,10 @@ export interface AdminCustomerRecord {
 
 export async function GET() {
   try {
+    const admin = await getAdminSession();
+    if (!admin) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const customerMap = new Map<string, AdminCustomerRecord>();
 
     // 1. Fetch registered customers from PostgreSQL (with order relations if available)
