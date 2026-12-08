@@ -1,9 +1,14 @@
 import { NextResponse } from 'next/server';
 import { sendProductAnnouncementEmail } from '@/lib/email';
 import { getProductById } from '@/lib/db';
+import { getAdminSession } from '@/lib/auth';
 
 export async function POST(request: Request) {
   try {
+    const admin = await getAdminSession();
+    if (!admin) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const body = await request.json();
     const {
       recipients,

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAdminStats } from '@/lib/db';
+import { getAdminSession } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -12,6 +13,10 @@ const NO_CACHE_HEADERS = {
 
 export async function GET() {
   try {
+    const admin = await getAdminSession();
+    if (!admin) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401, headers: NO_CACHE_HEADERS });
+    }
     const stats = await getAdminStats();
     return NextResponse.json({ success: true, data: stats }, { headers: NO_CACHE_HEADERS });
   } catch (error: any) {

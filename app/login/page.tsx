@@ -9,765 +9,294 @@ function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectUrl = searchParams.get('redirect') || '/';
-
   const { sendOtp, verifyOtp, loginWithPassword, registerWithPassword } = useCustomerAuth();
 
-  // Mode & Method
   const [authMethod, setAuthMethod] = useState<'otp' | 'password'>('otp');
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
 
-  // Form States
   const [phone, setPhone] = useState('');
   const [otpCode, setOtpCode] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [demoCode, setDemoCode] = useState<string | null>(null);
-  const [otpChannel, setOtpChannel] = useState<'sms' | 'whatsapp'>('sms');
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
 
-  // Status
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  // Send OTP
   const handleSendOtp = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     setError(null);
     setSuccessMsg(null);
-
     const cleanPhone = phone.trim().replace(/[^0-9]/g, '');
     if (cleanPhone.length !== 10) {
       setError('Please enter a valid 10-digit mobile number');
       return;
     }
-
     try {
       setIsLoading(true);
       const res = await sendOtp(cleanPhone, fullName, 'sms');
       if (res.success) {
         setOtpSent(true);
-        const code = res.otp || res.demoOtp || '123456';
-        setDemoCode(code);
-        setSuccessMsg(res.message || `✓ 6-Digit OTP sent to +91 ${cleanPhone}`);
+        setDemoCode(res.otp || res.demoOtp || null);
+        setSuccessMsg(res.message || `6-Digit OTP sent to +91 ${cleanPhone}`);
       } else {
-        setError(res.error || 'Failed to send OTP. Please try again.');
+        setError(res.error || 'Failed to send OTP');
       }
     } catch {
-      setError('Connection error. Please try again.');
+      setError('Connection error');
     } finally {
       setIsLoading(false);
     }
   };
 
-  // Verify OTP
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-
-    if (!otpCode || otpCode.trim().length < 6) {
-      setError('Please enter the 6-digit OTP code');
+    if (otpCode.trim().length < 6) {
+      setError('Enter the 6-digit OTP code');
       return;
     }
-
     try {
       setIsLoading(true);
-      const res = await verifyOtp(phone, otpCode.trim(), fullName);
+      const res = await verifyOtp(phone, otpCode.trim(), fullName || undefined);
       if (res.success) {
         router.push(redirectUrl);
       } else {
-        setError(res.error || 'Invalid OTP code. Please try again.');
+        setError(res.error || 'Invalid OTP');
       }
     } catch {
-      setError('Verification error. Please try again.');
+      setError('Verification error');
     } finally {
       setIsLoading(false);
     }
   };
 
-  // Email/Password
-  const handlePasswordAuth = async (e: React.FormEvent) => {
+  const handlePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-
-    if (authMode === 'register') {
-      if (!fullName.trim() || !email.trim() || !password.trim()) {
-        setError('Please fill in all fields');
-        return;
-      }
-      try {
-        setIsLoading(true);
-        const res = await registerWithPassword({
-          name: fullName.trim(),
-          email: email.trim(),
-          password: password.trim(),
-          phone: phone.trim() || undefined,
-        });
+    try {
+      setIsLoading(true);
+      if (authMode === 'login') {
+        const res = await loginWithPassword(email, password);
+        if (res.success) router.push(redirectUrl);
+        else setError(res.error || 'Invalid credentials');
+      } else {
+        const res = await registerWithPassword({ name: fullName, email, password, phone });
         if (res.success) router.push(redirectUrl);
         else setError(res.error || 'Registration failed');
-      } finally {
-        setIsLoading(false);
       }
-    } else {
-      if (!email.trim() || !password.trim()) {
-        setError('Please enter your email and password');
-        return;
-      }
-      try {
-        setIsLoading(true);
-        const res = await loginWithPassword(email.trim(), password.trim());
-        if (res.success) router.push(redirectUrl);
-        else setError(res.error || 'Invalid email or password');
-      } finally {
-        setIsLoading(false);
-      }
+    } catch {
+      setError('Authentication error');
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
-    <div style={{ width: '100%', minHeight: '100vh', backgroundColor: '#FFFFFF', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      
-      {/* =========================================================================
-          TOP CURVED SAGE GREEN CONTAINER (EXACT KAPIVA DESIGN FROM SCREENSHOT)
-      ========================================================================= */}
-      <div
-        style={{
-          width: '100%',
-          backgroundColor: '#A8BD93',
-          paddingTop: '36px',
-          paddingBottom: '70px',
-          borderBottomLeftRadius: '50% 80px',
-          borderBottomRightRadius: '50% 80px',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          boxSizing: 'border-box',
-          position: 'relative',
-        }}
-      >
-        {/* Centered Heading "Login" */}
-        <h1
-          style={{
-            fontSize: '32px',
-            fontWeight: '700',
-            color: '#1C2914',
-            marginBottom: '24px',
-            textAlign: 'center',
-            fontFamily: 'inherit',
-          }}
-        >
-          {authMode === 'login' ? 'Login' : 'Register'}
-        </h1>
+    <div className="min-h-[80vh] bg-[#F7F8F5] flex items-center justify-center px-4 py-10">
+      <div className="max-w-4xl w-full bg-white rounded-[20px] border border-[#D4D8CE] overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-[0_8px_24px_-4px_rgba(48,17,2,0.08)]">
+        {/* Left Brand Panel */}
+        <div className="md:col-span-5 bg-[#1B3B2B] text-white p-8 flex flex-col justify-between space-y-6">
+          <div className="space-y-3">
+            <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold uppercase tracking-wider text-[#E9F2DA]">
+              Nutri Ghar Member
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-semibold leading-tight">
+              Pure Homemade Nutrition, Delivered Daily.
+            </h1>
+            <p className="text-sm text-[#E9F2DA]/80">
+              Sign in to track your orders, save delivery addresses, and manage your wishlist.
+            </p>
+          </div>
+          <ul className="space-y-2 text-xs text-[#E9F2DA]/90">
+            <li>✓ 100% Pure A2 Cow Ghee &amp; Stone-Ground Nuts</li>
+            <li>✓ One-tap order tracking &amp; quick reorder</li>
+            <li>✓ Exclusive member coupons &amp; batch alerts</li>
+          </ul>
+        </div>
 
-        {/* Floating White Card (Exact Kapiva Card Dimensions & Styling) */}
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '470px',
-            backgroundColor: '#FFFFFF',
-            borderRadius: '16px',
-            padding: '36px 36px 42px 36px',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.08)',
-            position: 'relative',
-            boxSizing: 'border-box',
-            textAlign: 'center',
-            margin: '0 16px',
-          }}
-        >
-          {/* Official Logo Emblem */}
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
-            <img
-              src="/images/nutrighar-logo-emblem.png"
-              alt="Nutri Ghar"
-              style={{ width: '68px', height: '68px', borderRadius: '50%', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}
-            />
+        {/* Right Form Panel */}
+        <div className="md:col-span-7 p-6 sm:p-8 space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-semibold text-[#111111]">Login or Sign Up</h2>
+            <div className="inline-flex rounded-[12px] bg-[#F2F6EC] p-1 border border-[#D4D8CE] text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMethod('otp');
+                  setError(null);
+                }}
+                className={`px-3 py-1.5 rounded-[8px] cursor-pointer ${
+                  authMethod === 'otp' ? 'bg-[#4A661B] text-white' : 'text-[#1B3B2B]'
+                }`}
+              >
+                Mobile OTP
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthMethod('password');
+                  setError(null);
+                }}
+                className={`px-3 py-1.5 rounded-[8px] cursor-pointer ${
+                  authMethod === 'password' ? 'bg-[#4A661B] text-white' : 'text-[#1B3B2B]'
+                }`}
+              >
+                Email
+              </button>
+            </div>
           </div>
 
-          {/* Card Title in Warm Terracotta */}
-          <h2
-            style={{
-              fontSize: '24px',
-              fontWeight: '700',
-              color: '#B55B32',
-              margin: '0 0 8px 0',
-            }}
-          >
-            Welcome to Nutri Ghar!
-          </h2>
-
-          {/* Subtitle */}
-          <p
-            style={{
-              fontSize: '14px',
-              color: '#555555',
-              margin: '0 0 24px 0',
-              lineHeight: '1.5',
-              fontWeight: '400',
-            }}
-          >
-            {authMethod === 'otp'
-              ? otpSent
-                ? `Enter the 6-digit OTP code sent to +91 ${phone}`
-                : 'Enter your mobile number and we will send you an OTP for verification.'
-              : 'Enter your email and password to access your account.'}
-          </p>
-
-          {/* Alert Messages */}
           {error && (
-            <div
-              style={{
-                marginBottom: '18px',
-                padding: '10px 14px',
-                borderRadius: '8px',
-                backgroundColor: '#FEF2F2',
-                border: '1px solid #FECACA',
-                color: '#991B1B',
-                fontSize: '13px',
-                fontWeight: '500',
-                textAlign: 'center',
-              }}
-            >
-              ⚠️ {error}
-            </div>
+            <div className="p-3 rounded-[12px] bg-[#FFDAD6] text-[#93000A] text-xs font-medium">{error}</div>
           )}
-
           {successMsg && (
-            <div
-              style={{
-                marginBottom: '18px',
-                padding: '10px 14px',
-                borderRadius: '8px',
-                backgroundColor: '#ECFDF5',
-                border: '1px solid #A7F3D0',
-                color: '#065F46',
-                fontSize: '13px',
-                fontWeight: '500',
-                textAlign: 'center',
-              }}
-            >
-              ✓ {successMsg}
-            </div>
+            <div className="p-3 rounded-[12px] bg-[#E9F2DA] text-[#1B3B2B] text-xs font-medium">{successMsg}</div>
           )}
 
-          {/* ================= OPTION 1: MOBILE OTP FLOW ================= */}
-          {authMethod === 'otp' && (
-            <div>
-              {!otpSent ? (
-                <form onSubmit={(e) => handleSendOtp(e)}>
-                  {/* Optional/Required Name Field */}
-                  <div style={{ marginBottom: '14px' }}>
-                    <input
-                      type="text"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder={authMode === 'register' ? 'Full Name *' : 'Your Name (e.g. Apoorv)'}
-                      required={authMode === 'register'}
-                      style={{
-                        width: '100%',
-                        height: '48px',
-                        padding: '0 16px',
-                        border: '1.5px solid #6E8B4C',
-                        borderRadius: '8px',
-                        fontSize: '15px',
-                        boxSizing: 'border-box',
-                        outline: 'none',
-                        color: '#222',
-                        backgroundColor: '#FFFFFF',
-                      }}
-                    />
-                  </div>
-
-                  {/* Field 1: India Box */}
-                  <div
-                    style={{
-                      width: '100%',
-                      height: '48px',
-                      padding: '0 16px',
-                      border: '1.5px solid #6E8B4C',
-                      borderRadius: '8px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      backgroundColor: '#FFFFFF',
-                      boxSizing: 'border-box',
-                      marginBottom: '14px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <svg width="24" height="16" viewBox="0 0 900 600" style={{ borderRadius: '2px', display: 'block' }}>
-                        <rect width="900" height="200" fill="#FF9933" />
-                        <rect y="200" width="900" height="200" fill="#FFFFFF" />
-                        <rect y="400" width="900" height="200" fill="#138808" />
-                        <circle cx="450" cy="300" r="80" fill="none" stroke="#000080" strokeWidth="12" />
-                      </svg>
-                      <span style={{ fontSize: '15px', fontWeight: '500', color: '#222' }}>India (+91)</span>
-                    </div>
-                  </div>
-
-                  {/* Field 2: Mobile Input with Telephone Outline Icon */}
-                  <div
-                    style={{
-                      width: '100%',
-                      height: '48px',
-                      padding: '0 16px',
-                      border: '1.5px solid #6E8B4C',
-                      borderRadius: '8px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '12px',
-                      backgroundColor: '#FFFFFF',
-                      boxSizing: 'border-box',
-                      marginBottom: '18px',
-                    }}
-                  >
-                    <svg width="20" height="20" fill="none" stroke="#6E8B4C" strokeWidth="1.8" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                    </svg>
-                    <input
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))}
-                      required
-                      maxLength={10}
-                      placeholder="10-digit Mobile Number"
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        border: 'none',
-                        outline: 'none',
-                        fontSize: '15px',
-                        color: '#222',
-                        backgroundColor: 'transparent',
-                        padding: 0,
-                      }}
-                    />
-                  </div>
-
-                  {/* Circular Green Arrow Button for OTP (Kapiva Style) */}
-                  <button
-                    type="submit"
-                    disabled={isLoading || phone.length !== 10}
-                    aria-label="Send OTP to Mobile"
-                    title="Send OTP to Mobile"
-                    style={{
-                      position: 'absolute',
-                      bottom: '-28px',
-                      left: '50%',
-                      transform: 'translateX(-50%)',
-                      width: '56px',
-                      height: '56px',
-                      borderRadius: '50%',
-                      backgroundColor: '#5C7A38',
-                      border: '4px solid #FFFFFF',
-                      boxShadow: '0 4px 14px rgba(0, 0, 0, 0.15)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#FFFFFF',
-                      cursor: phone.length === 10 ? 'pointer' : 'not-allowed',
-                      opacity: phone.length === 10 ? 1 : 0.6,
-                      transition: 'all 0.2s ease',
-                      zIndex: 10,
-                    }}
-                  >
-                    {isLoading ? (
-                      <span style={{ width: '20px', height: '20px', border: '2px solid #FFF', borderTopColor: 'transparent', borderRadius: '50%', display: 'inline-block', animation: 'spin 1s linear infinite' }} />
-                    ) : (
-                      <svg width="24" height="24" fill="none" stroke="#FFFFFF" strokeWidth="2.5" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                      </svg>
-                    )}
-                  </button>
-                </form>
-              ) : (
-                /* Step 2: 6-Digit OTP */
-                <form onSubmit={handleVerifyOtp}>
-                  <div style={{ marginBottom: '16px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                      <span style={{ fontSize: '13px', fontWeight: '700', color: '#1E382B' }}>Enter 6-Digit OTP</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOtpSent(false);
-                          setOtpCode('');
-                          setError(null);
-                        }}
-                        style={{ fontSize: '12px', color: '#B55B32', background: 'none', border: 'none', cursor: 'pointer', fontWeight: '600' }}
-                      >
-                        Change (+91 {phone})
-                      </button>
-                    </div>
-
-                    <input
-                      type="text"
-                      value={otpCode}
-                      onChange={(e) => setOtpCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
-                      required
-                      maxLength={6}
-                      autoFocus
-                      placeholder="••••••"
-                      style={{
-                        width: '100%',
-                        height: '52px',
-                        border: '2px solid #5C7A38',
-                        borderRadius: '8px',
-                        textAlign: 'center',
-                        letterSpacing: '0.4em',
-                        fontSize: '24px',
-                        fontFamily: 'monospace',
-                        fontWeight: '700',
-                        color: '#1E382B',
-                        backgroundColor: '#F9FAF7',
-                        outline: 'none',
-                      }}
-                    />
-                  </div>
-
-                  {demoCode && (
-                    <div
-                      style={{
-                        marginBottom: '14px',
-                        padding: '12px 14px',
-                        borderRadius: '10px',
-                        backgroundColor: '#F0FDF4',
-                        border: '1.5px solid #86EFAC',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '8px',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span>📱</span>
-                          <span style={{ fontSize: '12px', fontWeight: '700', color: '#166534' }}>
-                            Your Verification OTP:
-                          </span>
-                        </div>
-                        <span style={{ fontFamily: 'monospace', fontWeight: '800', fontSize: '16px', color: '#15803D' }}>
-                          {demoCode}
-                        </span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          setOtpCode(demoCode);
-                          try {
-                            setIsLoading(true);
-                            const res = await verifyOtp(phone, demoCode, fullName);
-                            if (res.success) router.push(redirectUrl);
-                            else setError(res.error || 'Verification failed');
-                          } finally {
-                            setIsLoading(false);
-                          }
-                        }}
-                        style={{
-                          width: '100%',
-                          padding: '8px 12px',
-                          borderRadius: '8px',
-                          backgroundColor: '#15803D',
-                          color: '#FFFFFF',
-                          fontSize: '12px',
-                          fontWeight: '700',
-                          border: 'none',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '6px',
-                          boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
-                        }}
-                      >
-                        <span>⚡ 1-Tap Auto-Verify &amp; Login</span>
-                      </button>
-                    </div>
-                  )}
-
-                  {/* Resend Option */}
-                  <div style={{ marginBottom: '8px', textAlign: 'center' }}>
-                    <button
-                      type="button"
-                      onClick={() => handleSendOtp()}
-                      disabled={isLoading}
-                      style={{ fontSize: '12px', color: '#5C7A38', fontWeight: '700', background: 'none', border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                    >
-                      <span>🔄 Resend OTP to +91 {phone}</span>
-                    </button>
-                  </div>
-
-                  {/* Circular Button for Verification */}
-                  <button
-                    type="submit"
-                    disabled={isLoading || otpCode.length !== 6}
-                    aria-label="Verify OTP"
-                    style={{
-                      position: 'absolute',
-                      bottom: '-28px',
-                      left: '50%',
-                      transform: 'translateX(-50%)',
-                      width: '56px',
-                      height: '56px',
-                      borderRadius: '50%',
-                      backgroundColor: '#5C7A38',
-                      border: '4px solid #FFFFFF',
-                      boxShadow: '0 4px 14px rgba(0, 0, 0, 0.15)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#FFFFFF',
-                      cursor: otpCode.length === 6 ? 'pointer' : 'not-allowed',
-                      opacity: otpCode.length === 6 ? 1 : 0.6,
-                      transition: 'all 0.2s ease',
-                      zIndex: 10,
-                    }}
-                  >
-                    {isLoading ? (
-                      <span style={{ width: '20px', height: '20px', border: '2px solid #FFF', borderTopColor: 'transparent', borderRadius: '50%', display: 'inline-block', animation: 'spin 1s linear infinite' }} />
-                    ) : (
-                      <svg width="24" height="24" fill="none" stroke="#FFFFFF" strokeWidth="2.5" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                      </svg>
-                    )}
-                  </button>
-                </form>
-              )}
-            </div>
-          )}
-
-          {/* ================= OPTION 2: EMAIL & PASSWORD ================= */}
-          {authMethod === 'password' && (
-            <form onSubmit={handlePasswordAuth}>
-              {authMode === 'register' && (
-                <div style={{ marginBottom: '14px' }}>
+          {authMethod === 'otp' ? (
+            !otpSent ? (
+              <form onSubmit={handleSendOtp} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#525252] mb-1">Your Name (Optional)</label>
                   <input
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Priya Sharma"
+                    className="w-full px-4 py-3 rounded-[12px] bg-[#F7F8F5] border border-[#D4D8CE] text-sm focus:outline-none focus:border-[#4A661B]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#525252] mb-1">10-Digit Mobile Number *</label>
+                  <div className="flex">
+                    <span className="px-3.5 py-3 rounded-l-[12px] bg-[#F2F6EC] border border-r-0 border-[#D4D8CE] text-sm font-semibold text-[#1B3B2B]">
+                      +91
+                    </span>
+                    <input
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="98765 43210"
+                      className="flex-1 px-4 py-3 rounded-r-[12px] bg-[#F7F8F5] border border-[#D4D8CE] text-sm font-mono focus:outline-none focus:border-[#4A661B]"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full py-3.5 rounded-[12px] bg-[#4A661B] hover:bg-[#3B5215] text-white text-sm font-semibold cursor-pointer disabled:opacity-60"
+                >
+                  {isLoading ? 'Sending OTP...' : 'Send OTP'}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleVerifyOtp} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#525252] mb-1">
+                    Enter 6-Digit OTP sent to +91 {phone}
+                  </label>
+                  <input
+                    type="text"
                     required
-                    placeholder="Full Name"
-                    style={{
-                      width: '100%',
-                      height: '48px',
-                      padding: '0 16px',
-                      border: '1.5px solid #6E8B4C',
-                      borderRadius: '8px',
-                      fontSize: '15px',
-                      boxSizing: 'border-box',
-                      outline: 'none',
-                    }}
+                    maxLength={6}
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value)}
+                    placeholder="••••••"
+                    className="w-full px-4 py-3 rounded-[12px] bg-[#F7F8F5] border border-[#D4D8CE] text-center text-lg font-mono tracking-[0.4em] focus:outline-none focus:border-[#4A661B]"
+                  />
+                  {demoCode && (
+                    <p className="text-xs text-[#4A661B] font-mono mt-1.5">Dev OTP: {demoCode}</p>
+                  )}
+                </div>
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full py-3.5 rounded-[12px] bg-[#4A661B] hover:bg-[#3B5215] text-white text-sm font-semibold cursor-pointer"
+                >
+                  {isLoading ? 'Verifying...' : 'Verify & Continue'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOtpSent(false)}
+                  className="w-full text-xs font-semibold text-[#525252] hover:text-[#111111] cursor-pointer"
+                >
+                  Change Mobile Number
+                </button>
+              </form>
+            )
+          ) : (
+            <form onSubmit={handlePasswordSubmit} className="space-y-4">
+              {authMode === 'register' && (
+                <div>
+                  <label className="block text-xs font-semibold text-[#525252] mb-1">Full Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    className="w-full px-4 py-3 rounded-[12px] bg-[#F7F8F5] border border-[#D4D8CE] text-sm focus:outline-none focus:border-[#4A661B]"
                   />
                 </div>
               )}
-
-              <div style={{ marginBottom: '14px' }}>
+              <div>
+                <label className="block text-xs font-semibold text-[#525252] mb-1">
+                  {authMode === 'login' ? 'Email or Mobile *' : 'Email Address *'}
+                </label>
                 <input
-                  type="email"
+                  type="text"
+                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  required
-                  placeholder="Email Address"
-                  style={{
-                    width: '100%',
-                    height: '48px',
-                    padding: '0 16px',
-                    border: '1.5px solid #6E8B4C',
-                    borderRadius: '8px',
-                    fontSize: '15px',
-                    boxSizing: 'border-box',
-                    outline: 'none',
-                  }}
+                  className="w-full px-4 py-3 rounded-[12px] bg-[#F7F8F5] border border-[#D4D8CE] text-sm focus:outline-none focus:border-[#4A661B]"
                 />
               </div>
-
-              <div style={{ marginBottom: '10px', position: 'relative' }}>
+              <div>
+                <label className="block text-xs font-semibold text-[#525252] mb-1">Password *</label>
                 <input
-                  type={showPassword ? 'text' : 'password'}
+                  type="password"
+                  required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  required
-                  placeholder="Password"
-                  style={{
-                    width: '100%',
-                    height: '48px',
-                    padding: '0 45px 0 16px',
-                    border: '1.5px solid #6E8B4C',
-                    borderRadius: '8px',
-                    fontSize: '15px',
-                    boxSizing: 'border-box',
-                    outline: 'none',
-                  }}
+                  className="w-full px-4 py-3 rounded-[12px] bg-[#F7F8F5] border border-[#D4D8CE] text-sm focus:outline-none focus:border-[#4A661B]"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'none',
-                    border: 'none',
-                    fontSize: '12px',
-                    color: '#6E8B4C',
-                    fontWeight: '600',
-                    cursor: 'pointer',
-                  }}
-                >
-                  {showPassword ? 'Hide' : 'Show'}
-                </button>
               </div>
-
-              {/* Circular Button for Email Submit */}
               <button
                 type="submit"
                 disabled={isLoading}
-                aria-label="Submit"
-                style={{
-                  position: 'absolute',
-                  bottom: '-28px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  width: '56px',
-                  height: '56px',
-                  borderRadius: '50%',
-                  backgroundColor: '#5C7A38',
-                  border: '4px solid #FFFFFF',
-                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.15)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#FFFFFF',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  zIndex: 10,
-                }}
+                className="w-full py-3.5 rounded-[12px] bg-[#4A661B] hover:bg-[#3B5215] text-white text-sm font-semibold cursor-pointer"
               >
-                {isLoading ? (
-                  <span style={{ width: '20px', height: '20px', border: '2px solid #FFF', borderTopColor: 'transparent', borderRadius: '50%', display: 'inline-block', animation: 'spin 1s linear infinite' }} />
-                ) : (
-                  <svg width="24" height="24" fill="none" stroke="#FFFFFF" strokeWidth="2.5" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                  </svg>
-                )}
+                {isLoading ? 'Please wait...' : authMode === 'login' ? 'Sign In' : 'Create Account'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
+                className="w-full text-xs font-semibold text-[#4A661B] hover:underline cursor-pointer"
+              >
+                {authMode === 'login' ? 'New to Nutri Ghar? Create an account' : 'Already have an account? Sign in'}
               </button>
             </form>
           )}
 
+          <div className="pt-4 border-t border-[#EBEBEB] text-center">
+            <Link href="/products" className="text-xs text-[#525252] hover:text-[#111111]">
+              Continue browsing as guest →
+            </Link>
+          </div>
         </div>
-
       </div>
-
-      {/* =========================================================================
-          BOTTOM SECTION: "What makes Nutri Ghar special?" (Exact Kapiva Style)
-      ========================================================================= */}
-      <div style={{ width: '100%', maxWidth: '800px', padding: '60px 16px 40px 16px', textAlign: 'center', boxSizing: 'border-box' }}>
-        
-        {/* Toggle Mode */}
-        <div style={{ marginBottom: '32px' }}>
-          {authMode === 'login' ? (
-            <p style={{ fontSize: '14px', color: '#444' }}>
-              Don&apos;t have an account?{' '}
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('register');
-                  setError(null);
-                  setSuccessMsg(null);
-                }}
-                style={{ color: '#5C7A38', fontWeight: '700', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
-              >
-                Register with Nutri Ghar
-              </button>
-            </p>
-          ) : (
-            <p style={{ fontSize: '14px', color: '#444' }}>
-              Already registered?{' '}
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('login');
-                  setError(null);
-                  setSuccessMsg(null);
-                }}
-                style={{ color: '#5C7A38', fontWeight: '700', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
-              >
-                Sign In to Account
-              </button>
-            </p>
-          )}
-
-          <div style={{ marginTop: '8px' }}>
-            <button
-              type="button"
-              onClick={() => {
-                setAuthMethod(authMethod === 'otp' ? 'password' : 'otp');
-                setError(null);
-                setSuccessMsg(null);
-              }}
-              style={{ fontSize: '12px', color: '#666', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
-            >
-              {authMethod === 'otp' ? '✉️ Sign in with Email & Password instead' : '📱 Sign in with Mobile OTP instead'}
-            </button>
-          </div>
-        </div>
-
-        {/* Section Heading */}
-        <h3 style={{ fontSize: '24px', fontWeight: '700', color: '#1C2914', marginBottom: '24px' }}>
-          What makes Nutri Ghar special?
-        </h3>
-
-        {/* 4 Feature Badges */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-            gap: '16px',
-            textAlign: 'center',
-          }}
-        >
-          <div style={{ padding: '16px', borderRadius: '12px', backgroundColor: '#F9FAF7', border: '1px solid #E5E7EB' }}>
-            <div style={{ fontSize: '28px', marginBottom: '6px' }}>🍯</div>
-            <div style={{ fontSize: '13px', fontWeight: '700', color: '#111', textTransform: 'uppercase' }}>100% Pure Ghee</div>
-            <div style={{ fontSize: '11px', color: '#666', marginTop: '2px' }}>Pure A2 desi cow ghee</div>
-          </div>
-
-          <div style={{ padding: '16px', borderRadius: '12px', backgroundColor: '#F9FAF7', border: '1px solid #E5E7EB' }}>
-            <div style={{ fontSize: '28px', marginBottom: '6px' }}>🥜</div>
-            <div style={{ fontSize: '13px', fontWeight: '700', color: '#111', textTransform: 'uppercase' }}>Stone Ground</div>
-            <div style={{ fontSize: '11px', color: '#666', marginTop: '2px' }}>Roasted peanuts, zero palm oil</div>
-          </div>
-
-          <div style={{ padding: '16px', borderRadius: '12px', backgroundColor: '#F9FAF7', border: '1px solid #E5E7EB' }}>
-            <div style={{ fontSize: '28px', marginBottom: '6px' }}>🚫</div>
-            <div style={{ fontSize: '13px', fontWeight: '700', color: '#111', textTransform: 'uppercase' }}>No Preservatives</div>
-            <div style={{ fontSize: '11px', color: '#666', marginTop: '2px' }}>Zero chemical additives</div>
-          </div>
-
-          <div style={{ padding: '16px', borderRadius: '12px', backgroundColor: '#F9FAF7', border: '1px solid #E5E7EB' }}>
-            <div style={{ fontSize: '28px', marginBottom: '6px' }}>🚚</div>
-            <div style={{ fontSize: '13px', fontWeight: '700', color: '#111', textTransform: 'uppercase' }}>Fresh Batch</div>
-            <div style={{ fontSize: '11px', color: '#666', marginTop: '2px' }}>Small batch preparation</div>
-          </div>
-        </div>
-
-      </div>
-
     </div>
   );
 }
 
 export default function LoginPage() {
   return (
-    <Suspense
-      fallback={
-        <div style={{ minHeight: '100vh', backgroundColor: '#A8BD93', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ width: '32px', height: '32px', border: '3px solid #5C7A38', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
-        </div>
-      }
-    >
+    <Suspense fallback={<div className="min-h-[60vh] bg-[#F7F8F5]" />}>
       <LoginContent />
     </Suspense>
   );

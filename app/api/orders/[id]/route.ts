@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { getOrderById, updateOrderStatus } from '@/lib/db';
+import { getAdminSession } from '@/lib/auth';
+import { getCustomerSession } from '@/lib/customerAuth';
 
 interface RouteParams {
   params: Promise<{ id: string }>;
@@ -14,7 +17,7 @@ const NO_CACHE_HEADERS = {
   Expires: '0',
 };
 
-// GET: Single order details
+// GET: Single order details (admin, owning customer, or recent guest order)
 export async function GET(request: Request, { params }: RouteParams) {
   try {
     const { id } = await params;
@@ -22,6 +25,27 @@ export async function GET(request: Request, { params }: RouteParams) {
 
     if (!order) {
       return NextResponse.json({ success: false, error: 'Order not found' }, { status: 404, headers: NO_CACHE_HEADERS });
+    }
+
+    const admin = await getAdminSession();
+    if (admin) {
+      return NextResponse.json({ success: true, data: order }, { headers: NO_CACHE_HEADERS });
+    }
+
+    const customer = await getCustomerSession();
+    const cookieStore = await cookies();
+    const recentOrderId = cookieStore.get('nutri_ghar_recent_order')?.value;
+
+    const customerMatches =
+      customer &&
+      ((order.customerId && order.customerId === customer.id) ||
+        (customer.email && order.customerEmail.toLowerCase() === customer.email.toLowerCase()) ||
+        (customer.phone && order.customerPhone.includes(customer.phone.replace(/[^0-9]/g, '').slice(-10))));
+
+    const isRecentGuestOrder = recentOrderId && (recentOrderId === order.id || recentOrderId === order.orderNumber);
+
+    if (!customerMatches && !isRecentGuestOrder) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401, headers: NO_CACHE_HEADERS });
     }
 
     return NextResponse.json({ success: true, data: order }, { headers: NO_CACHE_HEADERS });
@@ -33,9 +57,14 @@ export async function GET(request: Request, { params }: RouteParams) {
   }
 }
 
-// PATCH: Update order status
+// PATCH: Update order status (admin only)
 export async function PATCH(request: Request, { params }: RouteParams) {
   try {
+    const admin = await getAdminSession();
+    if (!admin) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401, headers: NO_CACHE_HEADERS });
+    }
+
     const { id } = await params;
     const body = await request.json();
     const { orderStatus, paymentStatus } = body;

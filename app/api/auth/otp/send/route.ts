@@ -48,11 +48,11 @@ export async function POST(request: Request) {
     // Send real SMS to the user's mobile number if SMS Gateway API key is configured
     await sendSmsToCustomer(cleanPhone, otpCode);
 
+    const isDev = process.env.NODE_ENV !== 'production';
     const response = NextResponse.json({
       success: true,
       message: `✓ 6-Digit OTP sent to +91 ${cleanPhone}`,
-      otp: otpCode,
-      demoOtp: otpCode,
+      ...(isDev ? { otp: otpCode, demoOtp: otpCode } : {}),
     });
 
     response.cookies.set({

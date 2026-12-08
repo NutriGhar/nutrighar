@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { cookies } from 'next/headers';
 
 export interface CustomerSession {
@@ -15,6 +16,24 @@ export interface CustomerSession {
 export const CUSTOMER_COOKIE_NAME = 'nutri_ghar_customer_token';
 export const OTP_COOKIE_NAME = 'nutri_ghar_otp_token';
 const SECRET = process.env.ADMIN_SECRET || 'nutri-ghar-customer-secret-key-2026';
+
+function signPayload(base64Payload: string): string {
+  return crypto.createHmac('sha256', SECRET).update(base64Payload).digest('base64url');
+}
+
+function verifySignedPayload(token: string): string | null {
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [base64, sig] = parts;
+  if (!base64 || !sig) return null;
+  const expectedSig = signPayload(base64);
+  const sigBuf = Buffer.from(sig);
+  const expectedBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+    return null;
+  }
+  return Buffer.from(base64, 'base64url').toString('utf-8');
+}
 
 // Global OTP store for mobile verification
 declare global {
@@ -36,8 +55,8 @@ export function encodeOtpToken(phone: string, code: string, name?: string): stri
   const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
   const cleanPhone = phone.replace(/[^0-9]/g, '').slice(-10);
   const payload = JSON.stringify({ phone: cleanPhone, code, expiresAt, name });
-  const base64 = Buffer.from(payload).toString('base64');
-  return `${base64}.${Buffer.from(SECRET).toString('base64').slice(0, 16)}`;
+  const base64 = Buffer.from(payload).toString('base64url');
+  return `${base64}.${signPayload(base64)}`;
 }
 
 /**
@@ -45,9 +64,8 @@ export function encodeOtpToken(phone: string, code: string, name?: string): stri
  */
 export function decodeOtpToken(token: string): { phone: string; code: string; expiresAt: number; name?: string } | null {
   try {
-    const [base64] = token.split('.');
-    if (!base64) return null;
-    const json = Buffer.from(base64, 'base64').toString('utf-8');
+    const json = verifySignedPayload(token);
+    if (!json) return null;
     const parsed = JSON.parse(json);
     if (parsed && parsed.expiresAt && parsed.expiresAt > Date.now()) {
       return parsed;
@@ -113,8 +131,8 @@ export function verifyOtp(phone: string, enteredCode: string, tokenFromCookie?: 
  */
 export function encodeCustomerSession(session: CustomerSession): string {
   const payload = JSON.stringify(session);
-  const base64 = Buffer.from(payload).toString('base64');
-  return `${base64}.${Buffer.from(SECRET).toString('base64').slice(0, 16)}`;
+  const base64 = Buffer.from(payload).toString('base64url');
+  return `${base64}.${signPayload(base64)}`;
 }
 
 /**
@@ -122,9 +140,8 @@ export function encodeCustomerSession(session: CustomerSession): string {
  */
 export function decodeCustomerSession(token: string): CustomerSession | null {
   try {
-    const [base64] = token.split('.');
-    if (!base64) return null;
-    const json = Buffer.from(base64, 'base64').toString('utf-8');
+    const json = verifySignedPayload(token);
+    if (!json) return null;
     const session: CustomerSession = JSON.parse(json);
     if (session.expiresAt && session.expiresAt > Date.now()) {
       return session;

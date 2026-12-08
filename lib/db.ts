@@ -36,6 +36,7 @@ export interface Product {
   images?: string[];
   ingredients: string[];
   benefits: string[];
+  nutritionInfo?: Record<string, string> | null;
   rating: number;
   reviewCount: number;
   stockQuantity: number;
@@ -73,6 +74,9 @@ export interface Order {
   postalCode: string;
   orderStatus: 'Pending' | 'Confirmed' | 'Preparing' | 'Shipped' | 'Delivered' | 'Cancelled';
   paymentStatus: 'Pending' | 'Paid' | 'Failed' | 'COD';
+  paymentMethod?: string;
+  couponCode?: string | null;
+  discountAmount?: number;
   subtotal: number;
   deliveryCharge: number;
   totalAmount: number;
@@ -294,6 +298,7 @@ function formatProduct(p: any): Product {
     images: Array.isArray(p.images) ? p.images : [],
     ingredients: Array.isArray(p.ingredients) ? p.ingredients : [],
     benefits: Array.isArray(p.benefits) ? p.benefits : [],
+    nutritionInfo: p.nutritionInfo && typeof p.nutritionInfo === 'object' ? p.nutritionInfo : null,
     rating: p.rating,
     reviewCount: p.reviewCount,
     stockQuantity: p.stockQuantity,
@@ -345,6 +350,9 @@ function formatOrder(o: any): Order {
     postalCode: o.postalCode,
     orderStatus: o.orderStatus as Order['orderStatus'],
     paymentStatus: o.paymentStatus as Order['paymentStatus'],
+    paymentMethod: o.paymentMethod ?? 'online',
+    couponCode: o.couponCode ?? null,
+    discountAmount: o.discountAmount ?? 0,
     subtotal: o.subtotal,
     deliveryCharge: o.deliveryCharge,
     totalAmount: o.totalAmount,
@@ -890,6 +898,34 @@ export async function getOrderById(id: string): Promise<Order | null> {
   }
 }
 
+export async function getCustomerOrders(customer: {
+  id: string;
+  email?: string | null;
+  phone?: string | null;
+}): Promise<Order[]> {
+  try {
+    const orFilters: any[] = [{ customerId: customer.id }];
+    if (customer.email && !customer.email.includes('@phone.nutrighar.com')) {
+      orFilters.push({ customerEmail: customer.email });
+    }
+    if (customer.phone) {
+      const cleanPhone = customer.phone.replace(/[^0-9]/g, '').slice(-10);
+      if (cleanPhone) {
+        orFilters.push({ customerPhone: { contains: cleanPhone } });
+      }
+    }
+    const orders = await prisma.order.findMany({
+      where: { OR: orFilters },
+      include: { items: true },
+      orderBy: { createdAt: 'desc' },
+    });
+    return orders.map(formatOrder);
+  } catch (err: any) {
+    console.error('[getCustomerOrders] DB error:', err.message);
+    return [];
+  }
+}
+
 export async function createOrder(data: {
   customerName: string;
   customerEmail: string;
@@ -899,6 +935,10 @@ export async function createOrder(data: {
   city: string;
   state: string;
   postalCode: string;
+  customerId?: string | null;
+  paymentMethod?: 'online' | 'cod';
+  couponCode?: string | null;
+  discountAmount?: number;
   paymentStatus?: 'Pending' | 'Paid' | 'Failed' | 'COD';
   items: Array<{
     productId?: string;
@@ -911,8 +951,9 @@ export async function createOrder(data: {
 }): Promise<Order> {
   const orderNumber = `NG${Math.floor(100000 + Math.random() * 900000)}`;
   const subtotal = data.items.reduce((sum, item) => sum + item.productPrice * item.quantity, 0);
-  const deliveryCharge = subtotal > 500 ? 0 : 60;
-  const totalAmount = subtotal + deliveryCharge;
+  const discountAmount = Math.max(0, Number(data.discountAmount) || 0);
+  const deliveryCharge = subtotal > 499 ? 0 : 60;
+  const totalAmount = Math.max(0, subtotal - discountAmount + deliveryCharge);
 
   try {
     // Resolve productId to actual DB product ID if it exists
@@ -955,9 +996,13 @@ export async function createOrder(data: {
         postalCode: data.postalCode,
         orderStatus: 'Pending',
         paymentStatus: data.paymentStatus ?? 'Paid',
+        paymentMethod: data.paymentMethod ?? 'online',
+        couponCode: data.couponCode ?? null,
+        discountAmount,
         subtotal,
         deliveryCharge,
         totalAmount,
+        customerId: data.customerId ?? null,
         items: {
           create: itemsWithResolvedIds,
         },
