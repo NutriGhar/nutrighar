@@ -1,10 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import Link from 'next/link';
-import { PRODUCTS as INITIAL_PRODUCTS } from '@/data/products';
 import { useCart } from '@/context/CartContext';
 import { Product } from '@/types/product';
+import { useLiveCatalog } from '@/hooks/useLiveCatalog';
+import { useContent } from '@/context/ContentContext';
+import { DEFAULT_TESTIMONIALS } from '@/types/content';
 
 const STITCH_HERO_IMAGE =
   '/images/dry-fruit-ladoos-banner.jpg';
@@ -54,14 +56,6 @@ const STITCH_CATEGORIES = [
   },
 ];
 
-const MOBILE_HOME_CATEGORIES = [
-  { title: 'All', filterKey: 'all' },
-  { title: 'Dry Fruit Laddus', filterKey: 'mithai' },
-  { title: 'Nut Butters', filterKey: 'peanut-butter' },
-  { title: 'Chyawanprash', filterKey: 'protein-nutrition' },
-  { title: 'Spices', filterKey: 'healthy-snacks' },
-];
-
 const STORY_IMG_1 =
   '/images/clean-protein-pouch-banner.jpg';
 const STORY_IMG_2 =
@@ -78,31 +72,53 @@ const SOCIAL_GALLERY = [
   { src: INGREDIENTS_IMG, alt: 'Whole natural ingredients' },
 ];
 
+function getProductImageFallback(product: Product): string {
+  const category = (product.categorySlug || product.category || '').toLowerCase();
+  if (category.includes('peanut') || category.includes('butter')) {
+    return '/images/peanut-butter-product.jpg';
+  }
+  if (category.includes('protein') || category.includes('nutrition')) {
+    return '/images/clean-protein-pouch-product.jpg';
+  }
+  return '/images/dry-fruit-ladoo-product.jpg';
+}
+
+function handleProductImageError(
+  event: SyntheticEvent<HTMLImageElement>,
+  fallback: string
+): void {
+  const image = event.currentTarget;
+  if (image.getAttribute('src') !== fallback) {
+    image.src = fallback;
+  }
+}
+
 export default function HomePage() {
   const { addItem } = useCart();
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const { products, categories, isLoaded: isCatalogLoaded } = useLiveCatalog();
+  const { content } = useContent();
+  const testimonials = content?.testimonials || DEFAULT_TESTIMONIALS;
+  const homeCategories = isCatalogLoaded
+    ? categories.map((category) => {
+        const fallback = STITCH_CATEGORIES.find((item) => item.slug === category.slug);
+        return {
+          slug: category.slug || category.id,
+          filterKey: category.slug || category.id,
+          title: category.name,
+          subtitle: category.description || fallback?.subtitle || '',
+          image: category.image || fallback?.image || STITCH_HERO_IMAGE,
+        };
+      })
+    : STITCH_CATEGORIES;
+  const mobileCategories = homeCategories.filter(
+    (category, index, list) =>
+      list.findIndex((item) => item.filterKey === category.filterKey) === index
+  );
+  const heroImage = content?.hero?.heroImage || STITCH_HERO_IMAGE;
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [addedId, setAddedId] = useState<string | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterMsg, setNewsletterMsg] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch(`/api/products?active=true&t=${Date.now()}`, { cache: 'no-store' })
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.success && data.data?.length > 0) {
-          setProducts(
-            data.data.map((p: any) => ({
-              ...p,
-              category: p.categorySlug || p.category,
-              reviews: p.reviewCount || p.reviews || 0,
-              featured: p.isFeatured !== undefined ? p.isFeatured : p.featured,
-            }))
-          );
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   const displayedProducts = (() => {
     if (activeCategory === 'all') return products.slice(0, 4);
@@ -152,26 +168,28 @@ export default function HomePage() {
         <section className="bg-light-surface-container-low px-md py-lg flex flex-col gap-md">
           <div className="overflow-hidden rounded-xl aspect-video shadow-sm">
             <img
-              src={STITCH_HERO_IMAGE}
+              src={heroImage}
               alt="Nutrighar homemade pantry spread"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="flex flex-col gap-sm">
             <span className="w-fit px-3 py-0.5 rounded-full bg-light-surface-container font-label text-label-sm text-light-secondary">
-              Homemade • No Refined Sugar
+              {content?.hero?.eyebrow || 'Homemade • No Refined Sugar'}
             </span>
             <h1 className="font-display text-display-lg-mobile text-light-on-surface text-balance">
-              Good Food. Made at Home. <span className="text-light-primary">Made with Love.</span>
+              {content?.hero?.headline || 'Good Food. Made at Home.'}{' '}
+              <span className="text-light-primary">{content?.hero?.headlineItalic || 'Made with Love.'}</span>
             </h1>
             <p className="text-body-md text-light-on-surface-variant">
-              Wholesome dry fruit laddus, stone-ground nut butters, and traditional recipes prepared in small batches.
+              {content?.hero?.supportingText ||
+                'Wholesome dry fruit laddus, stone-ground nut butters, and traditional recipes prepared in small batches.'}
             </p>
             <a
               href="#mobile-bestsellers"
               className="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg text-center hover:bg-light-primary-container transition-colors duration-150"
             >
-              Shop Bestsellers
+              {content?.hero?.primaryButtonText || 'Shop Bestsellers'}
             </a>
           </div>
         </section>
@@ -179,7 +197,7 @@ export default function HomePage() {
         <section className="px-md pt-lg flex flex-col gap-sm">
           <h2 className="font-title text-title-md text-light-on-surface">Shop by Category</h2>
           <div className="flex items-center gap-xs overflow-x-auto pb-xs no-scrollbar" aria-label="Shop by category">
-            {MOBILE_HOME_CATEGORIES.map((category) => (
+            {[{ title: 'All', filterKey: 'all' }, ...mobileCategories].map((category) => (
               <button
                 key={category.filterKey}
                 type="button"
@@ -216,6 +234,7 @@ export default function HomePage() {
                     src={product.image}
                     alt={product.name}
                     className="w-full aspect-square object-cover rounded-lg"
+                    onError={(event) => handleProductImageError(event, getProductImageFallback(product))}
                   />
                   <h3 className="font-title text-title-md text-light-on-surface line-clamp-2">
                     {product.name}
@@ -245,14 +264,16 @@ export default function HomePage() {
         <section className="px-md pt-lg pb-lg">
           <div className="rounded-xl bg-light-surface-container p-md flex items-center gap-md">
             <img
-              src={STORY_IMG_1}
+              src={content?.brandStory?.storyImage || STORY_IMG_1}
               alt="Home kitchen preparation"
               className="w-20 h-20 rounded-lg object-cover shrink-0"
             />
             <div className="flex flex-col gap-xs">
-              <h2 className="font-title text-title-md text-light-secondary">From Arpita’s Kitchen</h2>
+              <h2 className="font-title text-title-md text-light-secondary">
+                {content?.brandStory?.heading || 'From Arpita’s Kitchen'}
+              </h2>
               <p className="text-body-md text-light-on-surface-variant">
-                Slow-roasted in small batches without preservatives.
+                {content?.brandStory?.paragraph1 || 'Slow-roasted in small batches without preservatives.'}
               </p>
             </div>
           </div>
@@ -265,15 +286,17 @@ export default function HomePage() {
           <div className="lg:col-span-5 flex flex-col gap-lg z-10">
             <span className="inline-flex items-center gap-xs w-fit px-3.5 py-1 rounded-full bg-light-surface-container font-label text-label-sm text-light-secondary">
               <span className="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">spa</span>
-              Small-Batch Home Kitchen • Honest Ingredients
+              {content?.hero?.eyebrow || 'Small-Batch Home Kitchen • Honest Ingredients'}
             </span>
 
             <h1 className="font-display text-display-lg text-light-on-surface text-balance">
-              Good Food. Made at Home. <span className="text-light-primary">Made with Love.</span>
+              {content?.hero?.headline || 'Good Food. Made at Home.'}{' '}
+              <span className="text-light-primary">{content?.hero?.headlineItalic || 'Made with Love.'}</span>
             </h1>
 
             <p className="text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-              Discover wholesome homemade goodness, prepared in small batches using carefully selected ingredients.
+              {content?.hero?.supportingText ||
+                'Discover wholesome homemade goodness, prepared in small batches using carefully selected ingredients.'}
             </p>
 
             <div className="flex flex-wrap items-center gap-md pt-xs">
@@ -281,7 +304,7 @@ export default function HomePage() {
                 href="#bestsellers"
                 className="inline-flex items-center justify-center gap-sm px-xl py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-150 shadow-sm"
               >
-                <span>Shop Bestsellers</span>
+                <span>{content?.hero?.primaryButtonText || 'Shop Bestsellers'}</span>
                 <span className="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
               </a>
               <a
@@ -297,7 +320,7 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-xl bg-light-surface-container-lowest shadow-md">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={STITCH_HERO_IMAGE}
+                src={heroImage}
                 alt="Nutrighar homemade dry fruit laddus, stone-ground peanut butter, chyawanprash, and turmeric in a sunlit kitchen"
                 className="w-full h-80 lg:h-[460px] object-cover"
               />
@@ -320,7 +343,7 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-lg">
-          {STITCH_CATEGORIES.map((cat) => (
+          {homeCategories.map((cat) => (
             <button
               key={cat.title}
               type="button"
@@ -338,7 +361,7 @@ export default function HomePage() {
               <h3 className="font-title text-label-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-150">
                 {cat.title}
               </h3>
-              <p className="text-label-sm text-light-on-surface-variant mt-xs">{cat.subtitle}</p>
+              <p className="text-label-sm text-light-on-surface-variant mt-xs line-clamp-2">{cat.subtitle}</p>
             </button>
           ))}
         </div>
@@ -380,6 +403,7 @@ export default function HomePage() {
                     src={product.image}
                     alt={product.name}
                     className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-200"
+                    onError={(event) => handleProductImageError(event, getProductImageFallback(product))}
                   />
                   <span
                     className={`absolute top-3 left-3 px-3 py-1 rounded-full font-label text-label-sm ${
@@ -500,13 +524,16 @@ export default function HomePage() {
               Our Kitchen Story
             </span>
             <h2 className="font-headline text-headline-lg text-light-on-surface text-balance">
-              From Our Home Kitchen to Your Home.
+              {content?.brandStory?.heading || 'From Our Home Kitchen to Your Home.'}{' '}
+              {content?.brandStory?.headingItalic}
             </h2>
             <p className="text-body-lg text-light-on-surface-variant text-pretty">
-              Nutrighar began at our family stove—roasting dry fruits slowly in a brass kadhai, stone-grinding peanuts, and sun-drying whole spices the way Indian mothers have done for generations.
+              {content?.brandStory?.paragraph1 ||
+                'Nutrighar began at our family stove—roasting dry fruits slowly in a brass kadhai, stone-grinding peanuts, and sun-drying whole spices the way Indian mothers have done for generations.'}
             </p>
             <p className="text-body-md text-light-on-surface-variant text-pretty">
-              Every jar and box is still prepared personally in small weekly batches with clean utensils, measured home recipes, and whole ingredients you can recognize by name.
+              {content?.brandStory?.paragraph2 ||
+                'Every jar and box is still prepared personally in small weekly batches with clean utensils, measured home recipes, and whole ingredients you can recognize by name.'}
             </p>
             <div className="pt-xs grid grid-cols-1 sm:grid-cols-2 gap-sm">
               <div className="px-md py-sm rounded-xl bg-light-surface-container">
@@ -593,30 +620,30 @@ export default function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-sm mb-xl">
           <div>
             <span className="font-label text-label-sm uppercase tracking-widest text-light-primary">
-              Community Feedback
+              {testimonials.eyebrow}
             </span>
-            <h2 className="font-headline text-headline-lg text-light-on-surface mt-xs">Customer Reviews</h2>
+            <h2 className="font-headline text-headline-lg text-light-on-surface mt-xs">
+              {testimonials.heading}
+            </h2>
             <p className="text-body-md text-light-on-surface-variant mt-xs">
-              Genuine customer reviews will appear here as verified orders are delivered.
+              Experiences from homes enjoying Nutri Ghar’s small-batch products.
             </p>
           </div>
-          <span className="font-label text-label-sm text-light-on-surface-variant">Verified Buyer Placeholders</span>
+          <span className="font-label text-label-sm text-light-on-surface-variant">Shared by our community</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
-          {[
-            'Customer review slot reserved for verified Dry Fruit Ladoo feedback.',
-            'Customer review slot reserved for verified Stone-Ground Peanut Butter feedback.',
-            'Customer review slot reserved for verified Traditional Chyawanprash feedback.',
-          ].map((quote) => (
-            <div key={quote} className="rounded-xl bg-light-surface-container-low p-lg flex flex-col justify-between gap-md">
+          {testimonials.items.slice(0, 3).map((review) => (
+            <div key={review.id} className="rounded-xl bg-light-surface-container-low p-lg flex flex-col justify-between gap-md">
               <div>
-                <span className="text-label-sm text-light-on-surface-variant">☆☆☆☆☆ • Review Placeholder</span>
-                <p className="text-body-md text-light-on-surface-variant mt-sm italic">“{quote}”</p>
+                <span className="text-label-sm text-light-on-surface-variant">
+                  {'★'.repeat(Math.max(0, Math.min(5, review.rating)))} • {review.product}
+                </span>
+                <p className="text-body-md text-light-on-surface-variant mt-sm italic">“{review.review}”</p>
               </div>
               <div className="pt-sm border-t border-light-outline-variant/60 flex items-center justify-between">
-                <span className="font-label text-label-sm text-light-on-surface">Verified Buyer</span>
-                <span className="text-label-sm text-light-on-surface-variant">Awaiting Review</span>
+                <span className="font-label text-label-sm text-light-on-surface">{review.name}</span>
+                <span className="text-label-sm text-light-on-surface-variant">{review.location}</span>
               </div>
             </div>
           ))}
@@ -657,9 +684,12 @@ export default function HomePage() {
       <section className="bg-light-surface-container py-2xl px-xl">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
           <div>
-            <h2 className="font-headline text-headline-md text-light-on-surface">Subscribe to Kitchen Updates</h2>
+            <h2 className="font-headline text-headline-md text-light-on-surface">
+              {content?.newsletter?.heading || 'Subscribe to Kitchen Updates'}
+            </h2>
             <p className="text-body-md text-light-on-surface-variant mt-xs">
-              Get notified when fresh small batches and seasonal specials are ready.
+              {content?.newsletter?.description ||
+                'Get notified when fresh small batches and seasonal specials are ready.'}
             </p>
           </div>
           <form onSubmit={handleSubscribe} className="w-full md:w-auto flex flex-col sm:flex-row gap-sm">

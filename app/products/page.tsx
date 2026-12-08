@@ -2,9 +2,8 @@
 
 import { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { PRODUCTS as INITIAL_PRODUCTS, CATEGORIES as INITIAL_CATEGORIES } from '@/data/products';
 import ProductGrid from '@/components/ProductGrid';
-import { Product } from '@/types/product';
+import { useLiveCatalog } from '@/hooks/useLiveCatalog';
 
 function ProductsContent() {
   const router = useRouter();
@@ -12,47 +11,13 @@ function ProductsContent() {
   const categoryParam = searchParams.get('category') || '';
   const searchParam = searchParams.get('search') || '';
 
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
-  const [categories, setCategories] = useState<Array<{ id: string; name: string; slug?: string; icon?: string; description?: string }>>(INITIAL_CATEGORIES);
+  const { products, categories, isLoaded } = useLiveCatalog();
   const [searchQuery, setSearchQuery] = useState(searchParam);
   const [sortBy, setSortBy] = useState('featured');
-  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     setSearchQuery(searchParam);
   }, [searchParam]);
-
-  useEffect(() => {
-    async function loadData() {
-      try {
-        setIsLoading(true);
-        const [prodRes, catRes] = await Promise.all([
-          fetch(`/api/products?active=true&t=${Date.now()}`, { cache: 'no-store' }),
-          fetch(`/api/categories?t=${Date.now()}`, { cache: 'no-store' }),
-        ]);
-        const [prodData, catData] = await Promise.all([prodRes.json(), catRes.json()]);
-
-        if (prodData.success && prodData.data?.length > 0) {
-          setProducts(
-            prodData.data.map((p: any) => ({
-              ...p,
-              category: p.categorySlug || p.category,
-              reviews: p.reviewCount || p.reviews || 0,
-              featured: p.isFeatured !== undefined ? p.isFeatured : p.featured,
-            }))
-          );
-        }
-        if (catData.success && catData.data?.length > 0) {
-          setCategories(catData.data);
-        }
-      } catch (err) {
-        console.error('Error fetching live products:', err);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    loadData();
-  }, []);
 
   const filteredProducts = useMemo(() => {
     const selCat = categoryParam.trim().toLowerCase();
@@ -192,7 +157,7 @@ function ProductsContent() {
             <span>
               Showing <strong className="text-[#111111] tabular-nums">{filteredProducts.length}</strong> products
             </span>
-            {isLoading && <span className="text-[#4A661B] font-medium">Refreshing catalog...</span>}
+            {!isLoaded && <span className="text-[#4A661B] font-medium">Refreshing catalog...</span>}
           </div>
 
           {filteredProducts.length === 0 ? (

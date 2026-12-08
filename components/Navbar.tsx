@@ -7,6 +7,7 @@ import { useCart } from '@/context/CartContext';
 import { useCustomerAuth } from '@/context/CustomerAuthContext';
 import { useContent } from '@/context/ContentContext';
 import { Product } from '@/types/product';
+import { useLiveCatalog } from '@/hooks/useLiveCatalog';
 
 export default function Navbar() {
   const { getItemCount } = useCart();
@@ -16,8 +17,8 @@ export default function Navbar() {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [catalogProducts, setCatalogProducts] = useState<Product[]>([]);
   const [searchResults, setSearchResults] = useState<Product[]>([]);
+  const { products: catalogProducts } = useLiveCatalog(isSearchOpen);
   const [itemCount, setItemCount] = useState(0);
   const router = useRouter();
   const pathname = usePathname();
@@ -27,20 +28,6 @@ export default function Navbar() {
   useEffect(() => {
     setItemCount(getItemCount());
   }, [getItemCount]);
-
-  useEffect(() => {
-    async function loadCatalog() {
-      try {
-        const res = await fetch('/api/products?active=true');
-        const json = await res.json();
-        const list: Product[] = Array.isArray(json) ? json : json.data || [];
-        setCatalogProducts(list);
-      } catch {
-        // ignore
-      }
-    }
-    loadCatalog();
-  }, []);
 
   useEffect(() => {
     if (!searchQuery.trim()) {

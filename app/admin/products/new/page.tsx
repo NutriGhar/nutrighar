@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Category } from '@/types/content';
+import { notifyStorefrontCatalogUpdated } from '@/lib/storefront-sync';
 
 export default function NewProductPage() {
   const router = useRouter();
@@ -157,6 +158,7 @@ export default function NewProductPage() {
         return;
       }
 
+      notifyStorefrontCatalogUpdated();
       window.location.href = '/admin/products';
     } catch (err: any) {
       setError(err.message || 'An error occurred while saving.');
