@@ -1,0 +1,634 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrighar — Shop All &amp; Category Listing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'turmeric': '#B45309',
+        'leaf': '#4A661B',
+        'light-primary': '#4A661B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3B5215',
+        'light-on-primary-container': '#E9F2DA',
+        'light-secondary': '#1B3B2B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F2DA',
+        'light-on-secondary-container': '#1B3B2B',
+        'light-tertiary': '#9B4500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE5',
+        'light-on-tertiary-container': '#532200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EBEBEB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8F5',
+        'light-surface-container': '#F2F6EC',
+        'light-surface-container-high': '#E9F0DF',
+        'light-surface-container-highest': '#DFE7D3',
+        'light-on-surface': '#111111',
+        'light-surface-variant': '#EBEBEB',
+        'light-on-surface-variant': '#525252',
+        'light-outline': '#737373',
+        'light-outline-variant': '#D4D8CE',
+        'light-inverse-surface': '#111111',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#B8D487',
+        'dark-primary': '#B8D487',
+        'dark-on-primary': '#23330A',
+        'dark-primary-container': '#3B5215',
+        'dark-on-primary-container': '#E9F2DA',
+        'dark-secondary': '#9CD3AA',
+        'dark-on-secondary': '#00391C',
+        'dark-secondary-container': '#1F5333',
+        'dark-on-secondary-container': '#C6FED3',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#5A2500',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111310',
+        'dark-on-background': '#E5E7E1',
+        'dark-surface': '#111310',
+        'dark-surface-dim': '#111310',
+        'dark-surface-bright': '#363A34',
+        'dark-surface-container-lowest': '#0C0E0B',
+        'dark-surface-container-low': '#191C17',
+        'dark-surface-container': '#1E221C',
+        'dark-surface-container-high': '#282C26',
+        'dark-surface-container-highest': '#333830',
+        'dark-on-surface': '#E5E7E1',
+        'dark-surface-variant': '#42473E',
+        'dark-on-surface-variant': '#C2C7BC',
+        'dark-outline': '#8C9187',
+        'dark-outline-variant': '#42473E',
+        'dark-inverse-surface': '#E5E7E1',
+        'dark-inverse-on-surface': '#191C17',
+        'dark-inverse-primary': '#4A661B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Jost"', 'sans-serif'],
+        'label': ['"Jost"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Announcement Bar -->
+    <div class="bg-light-secondary text-light-on-secondary py-2 px-xl flex flex-wrap items-center justify-center gap-md text-center">
+      <p class="font-label text-label-sm tracking-wider uppercase" data-design-text-token="label-sm">
+        Free Delivery Above ₹499 • Fresh Small-Batch Homemade Goodness Prepared Weekly
+      </p>
+      <a href="#catalog" class="px-3 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-sm">Shop Offers</a>
+    </div>
+
+    <!-- Botanical Navigation Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur-sm border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-xl h-16 flex items-center justify-between gap-md">
+        <a href="../home/NutrigharHome.html" class="inline-flex items-center gap-sm shrink-0 group">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-primary transition-transform duration-state-change group-hover:scale-105">
+            <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.25" class="opacity-30"></circle>
+            <path d="M14 21C14 21 8.5 17.5 8.5 11.8C8.5 8.8 11 6.5 14 6.5C17 6.5 19.5 8.8 19.5 11.8C19.5 17.5 14 21 14 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M14 21V11M14 15.5L16.8 13M14 13.5L11.5 11.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-display text-title-lg tracking-widest uppercase text-light-secondary">Nutrighar</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-lg">
+          <a href="../home/NutrigharHome.html" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">Home</a>
+          <a href="#" class="font-label text-label-sm text-light-primary whitespace-nowrap" data-design-text-token="label-sm">Shop All</a>
+          <button type="button" onclick="setCategory(&#39;laddus&#39;)" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">Dry Fruit Laddus</button>
+          <button type="button" onclick="setCategory(&#39;nut-butters&#39;)" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">Nut Butters</button>
+          <button type="button" onclick="setCategory(&#39;traditional&#39;)" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">Traditional Foods</button>
+          <button type="button" onclick="setCategory(&#39;spices&#39;)" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">Homemade Spices</button>
+          <a href="../home/NutrigharHome.html#our-story" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">Our Story</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <a href="../login/NutrigharLogin.html" aria-label="Account" class="inline-flex items-center gap-xs px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span class="hidden sm:inline" data-design-text-token="label-sm">Account</span>
+          </a>
+          <a href="../cart/NutrigharCart.html" class="inline-flex items-center gap-xs px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+            <span id="shop-cart-count" class="tabular-nums" data-design-text-token="label-sm">3</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header & Search Banner -->
+    <section class="bg-light-surface-container-low border-b border-light-outline-variant/60 py-xl px-xl">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-lg">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-primary" data-design-text-token="label-sm">Homemade Pantry</span>
+          <h1 class="font-display text-headline-lg text-light-on-surface mt-xs" data-design-text-token="headline-lg">Shop All Products</h1>
+          <p class="text-body-md text-light-on-surface-variant mt-xs max-w-prose" data-design-text-token="body-md">
+            Small-batch dry fruit laddus, stone-ground nut butters, traditional recipes, and sun-dried spices prepared in our home kitchen.
+          </p>
+        </div>
+
+        <div class="w-full md:w-96 relative">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="shop-search" type="search" oninput="applyFilters()" placeholder="Search laddus, peanut butter, spices..." aria-label="Search products" class="w-full pl-11 pr-md py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalog Layout -->
+    <main id="catalog" class="max-w-7xl w-full mx-auto px-xl py-2xl flex-1">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Filter Sidebar -->
+        <aside class="lg:col-span-3 rounded-xl bg-light-surface-container-low p-lg flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Filters</h2>
+            <button type="button" onclick="resetFilters()" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Reset All</button>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">Category</span>
+            <div class="flex flex-wrap lg:flex-col gap-xs pt-xs">
+              <button type="button" data-cat="all" onclick="setCategory(&#39;all&#39;)" class="cat-filter-btn text-left px-3 py-2 rounded-lg bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">All Products</button>
+              <button type="button" data-cat="laddus" onclick="setCategory(&#39;laddus&#39;)" class="cat-filter-btn text-left px-3 py-2 rounded-lg hover:bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Dry Fruit Laddus</button>
+              <button type="button" data-cat="nut-butters" onclick="setCategory(&#39;nut-butters&#39;)" class="cat-filter-btn text-left px-3 py-2 rounded-lg hover:bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Nut Butters</button>
+              <button type="button" data-cat="traditional" onclick="setCategory(&#39;traditional&#39;)" class="cat-filter-btn text-left px-3 py-2 rounded-lg hover:bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Traditional Foods</button>
+              <button type="button" data-cat="spices" onclick="setCategory(&#39;spices&#39;)" class="cat-filter-btn text-left px-3 py-2 rounded-lg hover:bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Homemade Spices</button>
+              <button type="button" data-cat="snacks" onclick="setCategory(&#39;snacks&#39;)" class="cat-filter-btn text-left px-3 py-2 rounded-lg hover:bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Healthy Snacks</button>
+              <button type="button" data-cat="seasonal" onclick="setCategory(&#39;seasonal&#39;)" class="cat-filter-btn text-left px-3 py-2 rounded-lg hover:bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Seasonal Specials</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs pt-md border-t border-light-outline-variant/60">
+            <label for="price-filter" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">Price Range</label>
+            <select id="price-filter" onchange="applyFilters()" class="mt-xs rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">All Prices</option>
+              <option value="under300">Under ₹300</option>
+              <option value="300to600">₹300 – ₹600</option>
+              <option value="above600">Above ₹600</option>
+            </select>
+          </div>
+
+          <div class="pt-md border-t border-light-outline-variant/60">
+            <label class="inline-flex items-center gap-sm cursor-pointer">
+              <input id="stock-toggle" type="checkbox" checked onchange="applyFilters()" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span class="text-body-md text-light-on-surface" data-design-text-token="body-md">Show out-of-stock items</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Product Grid Column -->
+        <div class="lg:col-span-9 flex flex-col gap-lg">
+          <div class="flex flex-wrap items-center justify-between gap-md pb-sm border-b border-light-outline-variant/60">
+            <p id="results-count" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Showing 7 products</p>
+            <div class="flex items-center gap-sm">
+              <label for="sort-select" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sort by:</label>
+              <select id="sort-select" onchange="applyFilters()" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-md py-1.5 text-label-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-lg items-stretch">
+            <!-- 1. Dry Fruit Ladoo -->
+            <article data-cat="laddus" data-price="449" data-stock="in" data-name="Homemade Dry Fruit Ladoo" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="shop-card group h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col">
+              <div class="relative overflow-hidden">
+                <a href="../product/NutrigharProductDetail.html" class="block">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyA_-yG2_INlAX75XOxQGttesUxb6FpJw98zBbQ4GNJkzwNrTc7Ptx6OFfbLVDEtIfWM_uW1tA6e-X7j8bQDEL4kXBH_qzMlTfoNDVdQg5AxPKVtwihButa5vcPqRg74hNoKosb3cbBpNwqdt5z_UgIWl3l-KB67VJ7WtHQZHNuArtB-zwgH0CSm4e6yszQXU83LVcI1K_PnNAQLyz_cki3y6bu88rRkVBFRAvosUddnCWh63XHOrgVaJa-y10poMSjQ" alt="Homemade Dry Fruit Ladoo" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+                </a>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Bestseller</span>
+                <button type="button" onclick="openQuickView(&#39;Homemade Dry Fruit Ladoo&#39;, &#39;500g Box&#39;, 449, &#39;../../images/product_dry_fruit_laddu.jpg&#39;, &#39;Roasted almonds, cashews, soft dates, and pure ghee rolled in small batches.&#39;, true)" aria-label="Quick view" class="absolute top-3 right-3 p-2 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface hover:text-light-primary shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <div>
+                  <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant mb-xs">
+                    <span data-design-text-token="label-sm">500g Box</span>
+                    <span data-design-text-token="label-sm">☆ Rating pending</span>
+                  </div>
+                  <a href="../product/NutrigharProductDetail.html" class="font-title text-title-md text-light-on-surface hover:text-light-primary" data-design-text-token="title-md">Homemade Dry Fruit Ladoo</a>
+                  <p class="text-body-md text-light-on-surface-variant mt-xs text-balance" data-design-text-token="body-md">Roasted almonds, cashews, dates &amp; pure ghee.</p>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant/60">
+                  <div class="flex items-baseline gap-xs">
+                    <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">₹449</span>
+                    <span class="text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹499</span>
+                  </div>
+                  <button type="button" onclick="addToCart(this)" class="px-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-sm">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Peanut Butter -->
+            <article data-cat="nut-butters" data-price="249" data-stock="in" data-name="Stone-Ground Peanut Butter" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="shop-card group h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col">
+              <div class="relative overflow-hidden">
+                <a href="../product/NutrigharProductDetail.html" class="block">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJiEbO32B69T7t0EPYdxZa-3WqeyJSncomdS_7CJFI6TH6TPciow3ivYqWWgnwYgFPK0lYqdhvhv1C1dw7BmIpx1NCoyoD1M0CvIXzyNFgdlLBMYk9efsIWIUKUaA_tTXJ9zTLHBP_czlkpHU37uxi-SLXdhsdgDEGzY20eQ5FLVAZOwaRNe23RxC9RI8itC3G3FGDvsQQLPjX5h0mXjruTbvbl3Aj7NncZt2Xu8FIMXlFHPgIzB-SqRBe-jRUyjQ" alt="Stone-Ground Peanut Butter" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+                </a>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Fresh Batch</span>
+                <button type="button" onclick="openQuickView(&#39;Stone-Ground Peanut Butter&#39;, &#39;500g Glass Jar&#39;, 249, &#39;../../images/product_peanut_butter.jpg&#39;, &#39;Slow-roasted peanuts ground smooth with zero palm oil or refined sugar.&#39;, true)" aria-label="Quick view" class="absolute top-3 right-3 p-2 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface hover:text-light-primary shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <div>
+                  <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant mb-xs">
+                    <span data-design-text-token="label-sm">500g Glass Jar</span>
+                    <span data-design-text-token="label-sm">☆ Rating pending</span>
+                  </div>
+                  <a href="../product/NutrigharProductDetail.html" class="font-title text-title-md text-light-on-surface hover:text-light-primary" data-design-text-token="title-md">Stone-Ground Peanut Butter</a>
+                  <p class="text-body-md text-light-on-surface-variant mt-xs text-balance" data-design-text-token="body-md">Slow-roasted peanuts ground smooth with zero palm oil.</p>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant/60">
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">₹249</span>
+                  <button type="button" onclick="addToCart(this)" class="px-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-sm">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Traditional Chyawanprash -->
+            <article data-cat="traditional" data-price="680" data-stock="in" data-name="Traditional Chyawanprash" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="shop-card group h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col">
+              <div class="relative overflow-hidden">
+                <a href="../product/NutrigharProductDetail.html" class="block">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9vdpIss1R3Ghc89xX5GXX1-ukpp5Hla8YEtYBCoh_TUS1eXTUQOrWYSLMmRkyqbcMdEDrinuK63kVVbLKMJLrwZG68BsfTpe-e6A4D5JxHSxY-ljLvu0IXhs-WgYy4QDuBwEHHV58Jq9l14xOy9LAhDv-N4D-9HazwZoIU2d5fPjuZgU9Ft20uYVLKvKQfC-RXgGiRFK0kozCAgeIUgEblcBsX0AxP8uA5NxAAM8fU4rcgqZtEliUGUnVybSkqQ" alt="Traditional Chyawanprash" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+                </a>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Seasonal Batch</span>
+                <button type="button" onclick="openQuickView(&#39;Traditional Chyawanprash&#39;, &#39;500g Glass Jar&#39;, 680, &#39;../../images/product_chyawanprash.jpg&#39;, &#39;Slow-cooked wild amla, jaggery, and traditional spices prepared in small batches.&#39;, true)" aria-label="Quick view" class="absolute top-3 right-3 p-2 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface hover:text-light-primary shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <div>
+                  <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant mb-xs">
+                    <span data-design-text-token="label-sm">500g Glass Jar</span>
+                    <span data-design-text-token="label-sm">☆ Rating pending</span>
+                  </div>
+                  <a href="../product/NutrigharProductDetail.html" class="font-title text-title-md text-light-on-surface hover:text-light-primary" data-design-text-token="title-md">Traditional Chyawanprash</a>
+                  <p class="text-body-md text-light-on-surface-variant mt-xs text-balance" data-design-text-token="body-md">Slow-cooked wild amla, jaggery &amp; traditional spices.</p>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant/60">
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">₹680</span>
+                  <button type="button" onclick="addToCart(this)" class="px-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-sm">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Dry Fruit Protein Powder -->
+            <article data-cat="seasonal" data-price="599" data-stock="in" data-name="Dry Fruit Protein Powder" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="shop-card group h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col">
+              <div class="relative overflow-hidden">
+                <a href="../product/NutrigharProductDetail.html" class="block">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjOpnWLlPkWUFdwaSaAm2IHqnyFU9EMURlzwEkG9n5NuU4kugZVn3bO2gvE0zHGazP8rFUC200qiRiu5mKplH90xHguwEnCPgqKLScLSR4lU6MywzBkXfN1k4KbKqb87Ab9nhsG7gsTvDGV-ZxVw1k1CbtLhoNq4DsRLzT1Iyuibu1Q8-PI3By1aftInvGSYzu1u6X5ioADVJIocdbK27bM7t6XLNfO9DayGSaeMaypEVzZWSXbbINvcfkfzlns0ap" alt="Dry Fruit Protein Powder" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+                </a>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Bestseller</span>
+                <button type="button" onclick="openQuickView(&#39;Dry Fruit Protein Powder&#39;, &#39;500g Pouch&#39;, 599, &#39;../../images/product_protein_powder.jpg&#39;, &#39;Finely milled almonds, cashews, walnuts, and seeds—ready to blend with warm milk.&#39;, true)" aria-label="Quick view" class="absolute top-3 right-3 p-2 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface hover:text-light-primary shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <div>
+                  <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant mb-xs">
+                    <span data-design-text-token="label-sm">500g Pouch</span>
+                    <span data-design-text-token="label-sm">☆ Rating pending</span>
+                  </div>
+                  <a href="../product/NutrigharProductDetail.html" class="font-title text-title-md text-light-on-surface hover:text-light-primary" data-design-text-token="title-md">Dry Fruit Protein Powder</a>
+                  <p class="text-body-md text-light-on-surface-variant mt-xs text-balance" data-design-text-token="body-md">Finely milled almonds, cashews, walnuts &amp; seeds.</p>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant/60">
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">₹599</span>
+                  <button type="button" onclick="addToCart(this)" class="px-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-sm">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Sun-Dried Turmeric Powder -->
+            <article data-cat="spices" data-price="240" data-stock="in" data-name="Sun-Dried Turmeric Powder" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="shop-card group h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col">
+              <div class="relative overflow-hidden">
+                <a href="../product/NutrigharProductDetail.html" class="block">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrByGu8ZKaM8yNh5q0ITuKNqDlBPPHFrJJcxO8AFyQXISOOPWDQm2idYRhcv1KytaGLi-BOyd9Yb8udfJPmjKGt1I6Hh1ob7lFPnh2BDrIdb6N9n7VCWuNnjIxNMmyM3gEZq-sx0eY3AgflfO8MjzC_guU-fpjDdD_lItyW33HKPScAKjw0_G4Wll1DLdESWKjqxwi3QrQ8BJU1YCY3h-jj8JiffaP7NdQm0Z_OWWwrue20q1b8JcHu3dIic8toT7fG_JQ" alt="Sun-Dried Turmeric Powder" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+                </a>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Fresh Batch</span>
+                <button type="button" onclick="openQuickView(&#39;Sun-Dried Turmeric Powder&#39;, &#39;250g Pouch&#39;, 240, &#39;../../images/product_turmeric_powder.jpg&#39;, &#39;Whole turmeric roots sun-dried and home-milled for natural aroma and color.&#39;, true)" aria-label="Quick view" class="absolute top-3 right-3 p-2 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface hover:text-light-primary shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <div>
+                  <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant mb-xs">
+                    <span data-design-text-token="label-sm">250g Pouch</span>
+                    <span data-design-text-token="label-sm">☆ Rating pending</span>
+                  </div>
+                  <a href="../product/NutrigharProductDetail.html" class="font-title text-title-md text-light-on-surface hover:text-light-primary" data-design-text-token="title-md">Sun-Dried Turmeric Powder</a>
+                  <p class="text-body-md text-light-on-surface-variant mt-xs text-balance" data-design-text-token="body-md">Whole turmeric roots sun-dried and home-milled.</p>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant/60">
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">₹240</span>
+                  <button type="button" onclick="addToCart(this)" class="px-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-sm">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Roasted Makhana & Seed Mix -->
+            <article data-cat="snacks" data-price="299" data-stock="in" data-name="Roasted Makhana &amp; Seed Mix" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="shop-card group h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col">
+              <div class="relative overflow-hidden">
+                <a href="../product/NutrigharProductDetail.html" class="block">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqe48mGePkNb7aN3Fr4gLVg_FKMKEl6itN4gFy6VJd3Cks3zcg8Pv99VDevocaqukSlNAHm6cM5yV7-XKSml1A1lOyrb28cBye5Ir_WQQDfM05VPZoi2Jrro9EwWIORk-0wneq0EVNxSBeBLEpp64JQR2qB4ETqP_JQKmbS2S_BgWhRc5Ms678mkP1qtinaS8-UXvkoATb5J2IHD2H8U_hZxehobN6qiTlOxWrmmv9EtKZKmTdW26wcLfX90ND" alt="Roasted Makhana &amp; Seed Mix" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+                </a>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Fresh Batch</span>
+                <button type="button" onclick="openQuickView(&#39;Roasted Makhana &amp; Seed Mix&#39;, &#39;250g Jar&#39;, 299, &#39;../../images/healthy_snacks_bowl.jpg&#39;, &#39;Slow-roasted foxnuts, pumpkin seeds, and rock salt.&#39;, true)" aria-label="Quick view" class="absolute top-3 right-3 p-2 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface hover:text-light-primary shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <div>
+                  <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant mb-xs">
+                    <span data-design-text-token="label-sm">250g Jar</span>
+                    <span data-design-text-token="label-sm">☆ Rating pending</span>
+                  </div>
+                  <a href="../product/NutrigharProductDetail.html" class="font-title text-title-md text-light-on-surface hover:text-light-primary" data-design-text-token="title-md">Roasted Makhana &amp; Seed Mix</a>
+                  <p class="text-body-md text-light-on-surface-variant mt-xs text-balance" data-design-text-token="body-md">Slow-roasted foxnuts, pumpkin seeds &amp; rock salt.</p>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant/60">
+                  <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">₹299</span>
+                  <button type="button" onclick="addToCart(this)" class="px-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-sm">Add to Cart</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7. Out of Stock State Example -->
+            <article data-cat="laddus" data-price="520" data-stock="out" data-name="Winter Gond &amp; Badam Ladoo" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="shop-card group h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 overflow-hidden shadow-sm flex flex-col opacity-90">
+              <div class="relative overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLUtCWtyNaZ6mB5fHKvoS_0e--w8MA4_ZP_RiMqIOsrnFMROeWWs2LlWW1XgKtVuF_vNQJY0yNPIOtFxzDvxjcG9NHTjY_Wwy_u-90Zt0sXXOdk1KaAfYFfINGm92wbYt2jqqeZPQCmoZonT2JM8XGOd2kgjhzXKIrFxMjkgNOmx6-FXqZCBIKe0x8N_vQXF2tGG7-wSZ8iqGyRZGGefb7i7jg6QCFdVAKYp1DDNcTgS23aBmVYiBKA3LhFaw" alt="Winter Gond &amp; Badam Ladoo" class="w-full h-56 object-cover grayscale">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Out of Stock</span>
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <div>
+                  <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant mb-xs">
+                    <span data-design-text-token="label-sm">500g Box</span>
+                    <span data-design-text-token="label-sm">☆ Rating pending</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Winter Gond &amp; Badam Ladoo</h3>
+                  <p class="text-body-md text-light-on-surface-variant mt-xs text-balance" data-design-text-token="body-md">Next small batch opens this weekend.</p>
+                </div>
+                <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant/60">
+                  <span class="font-title text-title-lg text-light-on-surface-variant tabular-nums" data-design-text-token="title-lg">₹520</span>
+                  <button type="button" disabled class="px-md py-2 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm cursor-not-allowed" data-design-text-token="label-sm">Notify Me</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- No Search Results Empty State -->
+          <div id="empty-state" class="hidden rounded-xl bg-light-surface-container-low p-2xl text-center flex-col items-center gap-md">
+            <span class="material-symbols-outlined text-[40px] text-light-on-surface-variant" aria-hidden="true">search_off</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">No matching products found</h2>
+            <p class="text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+              We couldn&#39;t find any homemade items matching your current search or filter selection.
+            </p>
+            <button type="button" onclick="resetFilters()" class="px-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">
+              Clear All Filters
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/50 flex items-center justify-center p-md">
+      <div class="w-full max-w-2xl rounded-xl bg-light-surface-container-lowest shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        <img id="qv-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAyA_-yG2_INlAX75XOxQGttesUxb6FpJw98zBbQ4GNJkzwNrTc7Ptx6OFfbLVDEtIfWM_uW1tA6e-X7j8bQDEL4kXBH_qzMlTfoNDVdQg5AxPKVtwihButa5vcPqRg74hNoKosb3cbBpNwqdt5z_UgIWl3l-KB67VJ7WtHQZHNuArtB-zwgH0CSm4e6yszQXU83LVcI1K_PnNAQLyz_cki3y6bu88rRkVBFRAvosUddnCWh63XHOrgVaJa-y10poMSjQ" alt="Product preview" class="w-full h-64 md:h-full object-cover">
+        <div class="p-lg flex flex-col justify-between gap-md">
+          <div>
+            <div class="flex items-start justify-between gap-sm">
+              <span id="qv-weight" class="font-label text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">500g Box</span>
+              <button type="button" onclick="closeQuickView()" aria-label="Close quick view" class="p-1 rounded-full hover:bg-light-surface-container-low text-light-on-surface">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <h3 id="qv-title" class="font-headline text-headline-md text-light-on-surface mt-xs" data-design-text-token="headline-md">Homemade Dry Fruit Ladoo</h3>
+            <p id="qv-desc" class="text-body-md text-light-on-surface-variant mt-sm" data-design-text-token="body-md"></p>
+          </div>
+          <div class="flex flex-col gap-sm pt-md border-t border-light-outline-variant/60">
+            <div class="flex items-center justify-between">
+              <span id="qv-price" class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">₹449</span>
+              <a href="../product/NutrigharProductDetail.html" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">View Full Details »</a>
+            </div>
+            <button type="button" onclick="addToCart(this); closeQuickView();" class="w-full py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botanical Footer -->
+    <footer class="bg-light-secondary text-light-on-secondary py-2xl px-xl mt-auto">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl pb-xl border-b border-light-outline-variant/30">
+        <div class="flex flex-col gap-sm">
+          <div class="inline-flex items-center gap-sm">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-on-secondary">
+              <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.25" class="opacity-40"></circle>
+              <path d="M14 21C14 21 8.5 17.5 8.5 11.8C8.5 8.8 11 6.5 14 6.5C17 6.5 19.5 8.8 19.5 11.8C19.5 17.5 14 21 14 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M14 21V11M14 15.5L16.8 13M14 13.5L11.5 11.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-display text-title-lg tracking-widest uppercase">Nutrighar</span>
+          </div>
+          <p class="text-body-md opacity-90" data-design-text-token="body-md">Homemade Indian food and nutrition prepared in small batches with honest ingredients.</p>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h3 class="font-title text-title-md mb-xs" data-design-text-token="title-md">Shop</h3>
+          <a href="#" class="text-body-md opacity-85 hover:opacity-100">Dry Fruit Laddus</a>
+          <a href="#" class="text-body-md opacity-85 hover:opacity-100">Nut Butters</a>
+          <a href="#" class="text-body-md opacity-85 hover:opacity-100">Traditional Foods</a>
+          <a href="#" class="text-body-md opacity-85 hover:opacity-100">Homemade Spices</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h3 class="font-title text-title-md mb-xs" data-design-text-token="title-md">Policies</h3>
+          <a href="#" class="text-body-md opacity-85 hover:opacity-100">Shipping Policy</a>
+          <a href="#" class="text-body-md opacity-85 hover:opacity-100">Return &amp; Refund Policy</a>
+          <a href="#" class="text-body-md opacity-85 hover:opacity-100">Privacy Policy</a>
+          <a href="#" class="text-body-md opacity-85 hover:opacity-100">Terms &amp; Conditions</a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h3 class="font-title text-title-md mb-xs" data-design-text-token="title-md">Support &amp; Social</h3>
+          <a href="#" class="text-body-md opacity-85 hover:opacity-100">WhatsApp Support</a>
+          <a href="mailto:nutrighar2917@gmail.com" class="text-body-md opacity-85 hover:opacity-100">nutrighar2917@gmail.com</a>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto pt-lg flex flex-col sm:flex-row items-center justify-between gap-sm text-label-sm opacity-80">
+        <p data-design-text-token="label-sm">© 2026 Nutrighar. Made in Home Kitchen.</p>
+        <p data-design-text-token="label-sm">Customer Support: Mon–Sat, 10 AM – 6 PM IST</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let currentCat = 'all';
+    let cartCount = 3;
+
+    function addToCart(btn) {
+      cartCount += 1;
+      document.getElementById('shop-cart-count').textContent = cartCount;
+      const orig = btn.textContent;
+      btn.textContent = 'Added ✓';
+      setTimeout(() => { btn.textContent = orig; }, 900);
+    }
+
+    function setCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-filter-btn text-left px-3 py-2 rounded-lg bg-light-surface-container text-light-secondary font-label text-label-sm';
+        } else {
+          btn.className = 'cat-filter-btn text-left px-3 py-2 rounded-lg hover:bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
+        }
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('shop-search').value.trim().toLowerCase();
+      const priceRange = document.getElementById('price-filter').value;
+      const showOut = document.getElementById('stock-toggle').checked;
+      const sortVal = document.getElementById('sort-select').value;
+      const grid = document.getElementById('product-grid');
+      const cards = Array.from(document.querySelectorAll('.shop-card'));
+
+      let visible = [];
+      cards.forEach(card => {
+        const catMatch = currentCat === 'all' || card.dataset.cat === currentCat;
+        const nameMatch = !q || card.dataset.name.toLowerCase().includes(q);
+        const price = Number(card.dataset.price);
+        let priceMatch = true;
+        if (priceRange === 'under300') priceMatch = price < 300;
+        else if (priceRange === '300to600') priceMatch = price >= 300 && price <= 600;
+        else if (priceRange === 'above600') priceMatch = price > 600;
+        const stockMatch = showOut || card.dataset.stock === 'in';
+
+        if (catMatch && nameMatch && priceMatch && stockMatch) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+          visible.push(card);
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('flex');
+        }
+      });
+
+      if (sortVal === 'price-asc') {
+        visible.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price)).forEach(c => grid.appendChild(c));
+      } else if (sortVal === 'price-desc') {
+        visible.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price)).forEach(c => grid.appendChild(c));
+      }
+
+      document.getElementById('results-count').textContent = `Showing ${visible.length} product${visible.length === 1 ? '' : 's'}`;
+      const empty = document.getElementById('empty-state');
+      if (visible.length === 0) {
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+      } else {
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('shop-search').value = '';
+      document.getElementById('price-filter').value = 'all';
+      document.getElementById('stock-toggle').checked = true;
+      document.getElementById('sort-select').value = 'featured';
+      setCategory('all');
+    }
+
+    function openQuickView(title, weight, price, img, desc) {
+      document.getElementById('qv-title').textContent = title;
+      document.getElementById('qv-weight').textContent = weight;
+      document.getElementById('qv-price').textContent = '₹' + price;
+      document.getElementById('qv-img').src = img;
+      document.getElementById('qv-desc').textContent = desc;
+      document.getElementById('quick-view-modal').classList.remove('hidden');
+    }
+
+    function closeQuickView() {
+      document.getElementById('quick-view-modal').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

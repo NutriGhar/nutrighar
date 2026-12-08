@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — Nutrighar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'turmeric': '#B45309',
+        'leaf': '#4A661B',
+        'light-primary': '#4A661B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3B5215',
+        'light-on-primary-container': '#E9F2DA',
+        'light-secondary': '#1B3B2B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F2DA',
+        'light-on-secondary-container': '#1B3B2B',
+        'light-tertiary': '#9B4500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE5',
+        'light-on-tertiary-container': '#532200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EBEBEB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8F5',
+        'light-surface-container': '#F2F6EC',
+        'light-surface-container-high': '#E9F0DF',
+        'light-surface-container-highest': '#DFE7D3',
+        'light-on-surface': '#111111',
+        'light-surface-variant': '#EBEBEB',
+        'light-on-surface-variant': '#525252',
+        'light-outline': '#737373',
+        'light-outline-variant': '#D4D8CE',
+        'light-inverse-surface': '#111111',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#B8D487',
+        'dark-primary': '#B8D487',
+        'dark-on-primary': '#23330A',
+        'dark-primary-container': '#3B5215',
+        'dark-on-primary-container': '#E9F2DA',
+        'dark-secondary': '#9CD3AA',
+        'dark-on-secondary': '#00391C',
+        'dark-secondary-container': '#1F5333',
+        'dark-on-secondary-container': '#C6FED3',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#5A2500',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111310',
+        'dark-on-background': '#E5E7E1',
+        'dark-surface': '#111310',
+        'dark-surface-dim': '#111310',
+        'dark-surface-bright': '#363A34',
+        'dark-surface-container-lowest': '#0C0E0B',
+        'dark-surface-container-low': '#191C17',
+        'dark-surface-container': '#1E221C',
+        'dark-surface-container-high': '#282C26',
+        'dark-surface-container-highest': '#333830',
+        'dark-on-surface': '#E5E7E1',
+        'dark-surface-variant': '#42473E',
+        'dark-on-surface-variant': '#C2C7BC',
+        'dark-outline': '#8C9187',
+        'dark-outline-variant': '#42473E',
+        'dark-inverse-surface': '#E5E7E1',
+        'dark-inverse-on-surface': '#191C17',
+        'dark-inverse-primary': '#4A661B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Jost"', 'sans-serif'],
+        'label': ['"Jost"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Kapiva-Style Botanical Promo Bar -->
+    <div class="bg-light-secondary text-light-on-secondary py-2 px-xl flex items-center justify-center gap-md">
+      <p class="font-label text-label-sm tracking-wider uppercase" data-design-text-token="label-sm">
+        Additional 10% Off With Nutrighar Kitchen Coins • Free Delivery Above ₹499
+      </p>
+    </div>
+
+    <!-- Kapiva-Style Crisp White Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-xl h-16 flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="#" class="inline-flex items-center px-4 py-1.5 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface font-label text-title-md tracking-widest uppercase">
+            NUTRIGHAR
+          </a>
+          <div class="hidden sm:flex flex-col">
+            <span class="inline-flex items-center gap-xs font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
+              400050, Mumbai
+            </span>
+            <span class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Delivery in 2–3 days »</span>
+          </div>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md relative">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search for &#34;Chyawanprash&#34; or &#34;Peanut Butter&#34;" aria-label="Search products" class="w-full pl-10 pr-md py-2 rounded-full border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <div class="flex items-center gap-md">
+          <a href="#" class="inline-flex items-center gap-xs px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span class="hidden sm:inline" data-design-text-token="label-sm">Priya S.</span>
+          </a>
+          <a href="#" class="inline-flex items-center gap-sm px-md py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-sm">Cart</span>
+            <span id="header-cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-xl py-2xl">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md mb-xl">
+        <div>
+          <span class="font-label text-label-sm tracking-wider uppercase text-light-primary block mb-xs" data-design-text-token="label-sm">Your Wellness Basket</span>
+          <h1 class="font-display text-display-lg text-light-on-surface" data-design-text-token="display-lg">
+            Shopping Cart
+          </h1>
+        </div>
+        <span role="status" class="inline-flex items-center gap-xs px-md py-2 rounded-sm bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm">100% Homemade • Free Delivery Unlocked</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <!-- Cart Line Items -->
+        <section class="lg:col-span-8 flex flex-col gap-md" aria-label="Cart items">
+
+          <!-- Item 1 -->
+          <article id="cart-item-1" data-price="449" data-qty="1" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyA_-yG2_INlAX75XOxQGttesUxb6FpJw98zBbQ4GNJkzwNrTc7Ptx6OFfbLVDEtIfWM_uW1tA6e-X7j8bQDEL4kXBH_qzMlTfoNDVdQg5AxPKVtwihButa5vcPqRg74hNoKosb3cbBpNwqdt5z_UgIWl3l-KB67VJ7WtHQZHNuArtB-zwgH0CSm4e6yszQXU83LVcI1K_PnNAQLyz_cki3y6bu88rRkVBFRAvosUddnCWh63XHOrgVaJa-y10poMSjQ" alt="Premium Dry Fruit Ladoo" class="w-28 h-28 rounded-lg object-cover border border-light-outline-variant shrink-0">
+            <div class="flex-1 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-md">
+                <div>
+                  <span class="font-label text-label-sm tracking-wider uppercase text-light-primary" data-design-text-token="label-sm">Daily Energy • 500g</span>
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Premium Dry Fruit Ladoo</h2>
+                  <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Almonds, cashews, dates &amp; pure A2 desi cow ghee</p>
+                </div>
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums item-total" data-design-text-token="title-lg">₹449</span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-md pt-sm">
+                <div class="flex items-center gap-sm">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">No Refined Sugar</span>
+                  <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">₹449 / box</span>
+                </div>
+
+                <div class="flex items-center gap-md">
+                  <div class="inline-flex items-center rounded-sm border border-light-outline-variant bg-light-surface-container-low p-xs gap-sm">
+                    <button type="button" onclick="updateQty(&#39;cart-item-1&#39;, -1)" aria-label="Decrease quantity of Premium Dry Fruit Ladoo" class="w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container flex items-center justify-center transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                    </button>
+                    <span class="w-6 text-center font-label text-label-lg tabular-nums item-qty" data-design-text-token="label-lg">1</span>
+                    <button type="button" onclick="updateQty(&#39;cart-item-1&#39;, 1)" aria-label="Increase quantity of Premium Dry Fruit Ladoo" class="w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container flex items-center justify-center transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="removeItem(&#39;cart-item-1&#39;)" aria-label="Remove Premium Dry Fruit Ladoo" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_outline</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article id="cart-item-2" data-price="249" data-qty="1" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJiEbO32B69T7t0EPYdxZa-3WqeyJSncomdS_7CJFI6TH6TPciow3ivYqWWgnwYgFPK0lYqdhvhv1C1dw7BmIpx1NCoyoD1M0CvIXzyNFgdlLBMYk9efsIWIUKUaA_tTXJ9zTLHBP_czlkpHU37uxi-SLXdhsdgDEGzY20eQ5FLVAZOwaRNe23RxC9RI8itC3G3FGDvsQQLPjX5h0mXjruTbvbl3Aj7NncZt2Xu8FIMXlFHPgIzB-SqRBe-jRUyjQ" alt="Pure Creamy Peanut Butter" class="w-28 h-28 rounded-lg object-cover border border-light-outline-variant shrink-0">
+            <div class="flex-1 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-md">
+                <div>
+                  <span class="font-label text-label-sm tracking-wider uppercase text-light-primary" data-design-text-token="label-sm">Gym &amp; Protein • 500g</span>
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pure Creamy Peanut Butter</h2>
+                  <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">100% slow-roasted peanuts with zero palm oil or preservatives</p>
+                </div>
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums item-total" data-design-text-token="title-lg">₹249</span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-md pt-sm">
+                <div class="flex items-center gap-sm">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">No Palm Oil</span>
+                  <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">₹249 / jar</span>
+                </div>
+
+                <div class="flex items-center gap-md">
+                  <div class="inline-flex items-center rounded-sm border border-light-outline-variant bg-light-surface-container-low p-xs gap-sm">
+                    <button type="button" onclick="updateQty(&#39;cart-item-2&#39;, -1)" aria-label="Decrease quantity of Peanut Butter" class="w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container flex items-center justify-center transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                    </button>
+                    <span class="w-6 text-center font-label text-label-lg tabular-nums item-qty" data-design-text-token="label-lg">1</span>
+                    <button type="button" onclick="updateQty(&#39;cart-item-2&#39;, 1)" aria-label="Increase quantity of Peanut Butter" class="w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container flex items-center justify-center transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="removeItem(&#39;cart-item-2&#39;)" aria-label="Remove Peanut Butter" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_outline</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article id="cart-item-3" data-price="599" data-qty="1" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjOpnWLlPkWUFdwaSaAm2IHqnyFU9EMURlzwEkG9n5NuU4kugZVn3bO2gvE0zHGazP8rFUC200qiRiu5mKplH90xHguwEnCPgqKLScLSR4lU6MywzBkXfN1k4KbKqb87Ab9nhsG7gsTvDGV-ZxVw1k1CbtLhoNq4DsRLzT1Iyuibu1Q8-PI3By1aftInvGSYzu1u6X5ioADVJIocdbK27bM7t6XLNfO9DayGSaeMaypEVzZWSXbbINvcfkfzlns0ap" alt="Dry Fruit Protein Powder" class="w-28 h-28 rounded-lg object-cover border border-light-outline-variant shrink-0">
+            <div class="flex-1 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-md">
+                <div>
+                  <span class="font-label text-label-sm tracking-wider uppercase text-light-primary" data-design-text-token="label-sm">Clean Protein • 500g</span>
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Dry Fruit Protein Powder</h2>
+                  <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Stone-ground almonds, pistachios, pumpkin seeds &amp; dates</p>
+                </div>
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums item-total" data-design-text-token="title-lg">₹599</span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-md pt-sm">
+                <div class="flex items-center gap-sm">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">100% Natural</span>
+                  <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">₹599 / pouch</span>
+                </div>
+
+                <div class="flex items-center gap-md">
+                  <div class="inline-flex items-center rounded-sm border border-light-outline-variant bg-light-surface-container-low p-xs gap-sm">
+                    <button type="button" onclick="updateQty(&#39;cart-item-3&#39;, -1)" aria-label="Decrease quantity of Dry Fruit Protein Powder" class="w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container flex items-center justify-center transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                    </button>
+                    <span class="w-6 text-center font-label text-label-lg tabular-nums item-qty" data-design-text-token="label-lg">1</span>
+                    <button type="button" onclick="updateQty(&#39;cart-item-3&#39;, 1)" aria-label="Increase quantity of Dry Fruit Protein Powder" class="w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container flex items-center justify-center transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="removeItem(&#39;cart-item-3&#39;)" aria-label="Remove Dry Fruit Protein Powder" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_outline</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg shadow-sm flex flex-col gap-lg">
+            <header>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Price Summary</h2>
+              <p class="text-body-md text-light-on-surface-variant mt-xs" data-design-text-token="body-md">Earn 65 Nutrighar Coins on this order.</p>
+            </header>
+
+            <!-- Promo Code -->
+            <div class="flex gap-sm">
+              <input type="text" placeholder="Apply coupon (e.g. PURE10)" aria-label="Coupon code" class="flex-1 px-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Apply</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-sm border-t border-light-outline-variant pt-md">
+              <div class="flex items-center justify-between text-body-md">
+                <span class="text-light-on-surface-variant" data-design-text-token="body-md">Cart Subtotal (<span id="summary-count">3</span> items)</span>
+                <span id="summary-subtotal" class="font-medium text-light-on-surface tabular-nums" data-design-text-token="body-md">₹1,297</span>
+              </div>
+              <div class="flex items-center justify-between text-body-md">
+                <span class="text-light-on-surface-variant" data-design-text-token="body-md">Shipping</span>
+                <span id="summary-shipping" class="font-medium text-light-primary" data-design-text-token="body-md">Free</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-light-outline-variant pt-md">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total Payable</span>
+              <span id="summary-total" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">₹1,297</span>
+            </div>
+
+            <footer class="flex flex-col gap-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Proceed to Checkout</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </button>
+              <a href="#" class="w-full text-center py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">
+                Continue Shopping
+              </a>
+            </footer>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function recalculateCart() {
+      const items = document.querySelectorAll('article[id^="cart-item-"]');
+      let subtotal = 0;
+      let count = 0;
+      items.forEach(item => {
+        if (item.classList.contains('hidden')) return;
+        const price = Number(item.dataset.price);
+        const qty = Number(item.dataset.qty);
+        subtotal += price * qty;
+        count += qty;
+        item.querySelector('.item-qty').textContent = qty;
+        item.querySelector('.item-total').textContent = '₹' + (price * qty).toLocaleString('en-IN');
+      });
+      const shipping = subtotal >= 499 || subtotal === 0 ? 0 : 60;
+      const total = subtotal + shipping;
+
+      document.getElementById('header-cart-count').textContent = count;
+      document.getElementById('summary-count').textContent = count;
+      document.getElementById('summary-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+      document.getElementById('summary-shipping').textContent = shipping === 0 ? 'Free' : '₹' + shipping;
+      document.getElementById('summary-total').textContent = '₹' + total.toLocaleString('en-IN');
+    }
+
+    function updateQty(id, delta) {
+      const el = document.getElementById(id);
+      const next = Math.max(1, Number(el.dataset.qty) + delta);
+      el.dataset.qty = next;
+      recalculateCart();
+    }
+
+    function removeItem(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.dataset.qty = 0;
+      recalculateCart();
+    }
+  </script>
+
+
+</body></html>

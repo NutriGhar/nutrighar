@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrighar — Homemade Dry Fruit Ladoo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'turmeric': '#B45309',
+        'leaf': '#4A661B',
+        'light-primary': '#4A661B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3B5215',
+        'light-on-primary-container': '#E9F2DA',
+        'light-secondary': '#1B3B2B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F2DA',
+        'light-on-secondary-container': '#1B3B2B',
+        'light-tertiary': '#9B4500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE5',
+        'light-on-tertiary-container': '#532200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EBEBEB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8F5',
+        'light-surface-container': '#F2F6EC',
+        'light-surface-container-high': '#E9F0DF',
+        'light-surface-container-highest': '#DFE7D3',
+        'light-on-surface': '#111111',
+        'light-surface-variant': '#EBEBEB',
+        'light-on-surface-variant': '#525252',
+        'light-outline': '#737373',
+        'light-outline-variant': '#D4D8CE',
+        'light-inverse-surface': '#111111',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#B8D487',
+        'dark-primary': '#B8D487',
+        'dark-on-primary': '#23330A',
+        'dark-primary-container': '#3B5215',
+        'dark-on-primary-container': '#E9F2DA',
+        'dark-secondary': '#9CD3AA',
+        'dark-on-secondary': '#00391C',
+        'dark-secondary-container': '#1F5333',
+        'dark-on-secondary-container': '#C6FED3',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#5A2500',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111310',
+        'dark-on-background': '#E5E7E1',
+        'dark-surface': '#111310',
+        'dark-surface-dim': '#111310',
+        'dark-surface-bright': '#363A34',
+        'dark-surface-container-lowest': '#0C0E0B',
+        'dark-surface-container-low': '#191C17',
+        'dark-surface-container': '#1E221C',
+        'dark-surface-container-high': '#282C26',
+        'dark-surface-container-highest': '#333830',
+        'dark-on-surface': '#E5E7E1',
+        'dark-surface-variant': '#42473E',
+        'dark-on-surface-variant': '#C2C7BC',
+        'dark-outline': '#8C9187',
+        'dark-outline-variant': '#42473E',
+        'dark-inverse-surface': '#E5E7E1',
+        'dark-inverse-on-surface': '#191C17',
+        'dark-inverse-primary': '#4A661B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Jost"', 'sans-serif'],
+        'label': ['"Jost"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased pb-20 lg:pb-0">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Announcement Bar -->
+    <div class="bg-light-secondary text-light-on-secondary py-2 px-xl flex flex-wrap items-center justify-center gap-md text-center">
+      <p class="font-label text-label-sm tracking-wider uppercase" data-design-text-token="label-sm">
+        Free Delivery Above ₹499 • Fresh Small-Batch Homemade Goodness Prepared Weekly
+      </p>
+    </div>
+
+    <!-- Botanical Navigation Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur-sm border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-xl h-16 flex items-center justify-between gap-md">
+        <a href="../home/NutrigharHome.html" class="inline-flex items-center gap-sm shrink-0 group">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-primary transition-transform duration-state-change group-hover:scale-105">
+            <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.25" class="opacity-30"></circle>
+            <path d="M14 21C14 21 8.5 17.5 8.5 11.8C8.5 8.8 11 6.5 14 6.5C17 6.5 19.5 8.8 19.5 11.8C19.5 17.5 14 21 14 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M14 21V11M14 15.5L16.8 13M14 13.5L11.5 11.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-display text-title-lg tracking-widest uppercase text-light-secondary">Nutrighar</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-lg">
+          <a href="../home/NutrigharHome.html" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap" data-design-text-token="label-sm">Home</a>
+          <a href="../shop/NutrigharShop.html" class="font-label text-label-sm text-light-primary whitespace-nowrap" data-design-text-token="label-sm">Shop All</a>
+          <a href="../shop/NutrigharShop.html" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap" data-design-text-token="label-sm">Dry Fruit Laddus</a>
+          <a href="../shop/NutrigharShop.html" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap" data-design-text-token="label-sm">Nut Butters</a>
+          <a href="../shop/NutrigharShop.html" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap" data-design-text-token="label-sm">Traditional Foods</a>
+          <a href="../home/NutrigharHome.html#our-story" class="font-label text-label-sm text-light-on-surface hover:text-light-primary whitespace-nowrap" data-design-text-token="label-sm">Our Story</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <a href="../login/NutrigharLogin.html" aria-label="Account" class="inline-flex items-center gap-xs px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span class="hidden sm:inline" data-design-text-token="label-sm">Account</span>
+          </a>
+          <a href="../cart/NutrigharCart.html" class="inline-flex items-center gap-xs px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+            <span id="pdp-cart-count" class="tabular-nums" data-design-text-token="label-sm">3</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-xl py-xl flex-1">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-label-sm text-light-on-surface-variant mb-lg">
+        <a href="../home/NutrigharHome.html" class="hover:text-light-primary">Home</a>
+        <span>/</span>
+        <a href="../shop/NutrigharShop.html" class="hover:text-light-primary">Dry Fruit Laddus</a>
+        <span>/</span>
+        <span class="text-light-on-surface">Homemade Dry Fruit Ladoo</span>
+      </nav>
+
+      <!-- Main Product Showcase -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+
+        <!-- Left: Gallery -->
+        <div class="lg:col-span-6 flex flex-col gap-md">
+          <div class="overflow-hidden rounded-xl bg-light-surface-container-low shadow-sm">
+            <img id="pdp-main-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAyA_-yG2_INlAX75XOxQGttesUxb6FpJw98zBbQ4GNJkzwNrTc7Ptx6OFfbLVDEtIfWM_uW1tA6e-X7j8bQDEL4kXBH_qzMlTfoNDVdQg5AxPKVtwihButa5vcPqRg74hNoKosb3cbBpNwqdt5z_UgIWl3l-KB67VJ7WtHQZHNuArtB-zwgH0CSm4e6yszQXU83LVcI1K_PnNAQLyz_cki3y6bu88rRkVBFRAvosUddnCWh63XHOrgVaJa-y10poMSjQ" alt="Homemade Dry Fruit Ladoo" class="w-full h-80 sm:h-[440px] object-cover">
+          </div>
+          <div class="grid grid-cols-3 gap-md">
+            <button type="button" onclick="swapImage(&#39;../../images/product_dry_fruit_laddu.jpg&#39;, this)" class="thumb-btn overflow-hidden rounded-lg border-2 border-light-primary aspect-square">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyA_-yG2_INlAX75XOxQGttesUxb6FpJw98zBbQ4GNJkzwNrTc7Ptx6OFfbLVDEtIfWM_uW1tA6e-X7j8bQDEL4kXBH_qzMlTfoNDVdQg5AxPKVtwihButa5vcPqRg74hNoKosb3cbBpNwqdt5z_UgIWl3l-KB67VJ7WtHQZHNuArtB-zwgH0CSm4e6yszQXU83LVcI1K_PnNAQLyz_cki3y6bu88rRkVBFRAvosUddnCWh63XHOrgVaJa-y10poMSjQ" alt="Dry fruit laddus bowl" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="swapImage(&#39;../../images/ingredients_flatlay.jpg&#39;, this)" class="thumb-btn overflow-hidden rounded-lg border border-light-outline-variant aspect-square">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMkmi7LwsEu2MJpUZdZ0P-RSCtoz6RvZ2RvkKAAlmPP4S6dzXrO5wg8gvQ592Bm5GN0orGsCRDNQZ20fh0bx0Zh_rtTklDaUw4cQFgNmdXrrjXBfY8_b_y0SSErMPa_fsVMgIckkqv7NkjAEsp4LrgUlFgasiRUKtvJAUaQeNXMmZtfCvgBdGUbkG4Fagf25saVsQyEDxhKFTKwUOEqOlc19kuO8qvU4lCfthdOKIsorxQp28AZJwkUsX1TOMl" alt="Whole ingredients used" class="w-full h-full object-cover">
+            </button>
+            <button type="button" onclick="swapImage(&#39;../../images/kitchen_story_prep.jpg&#39;, this)" class="thumb-btn overflow-hidden rounded-lg border border-light-outline-variant aspect-square">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLUtCWtyNaZ6mB5fHKvoS_0e--w8MA4_ZP_RiMqIOsrnFMROeWWs2LlWW1XgKtVuF_vNQJY0yNPIOtFxzDvxjcG9NHTjY_Wwy_u-90Zt0sXXOdk1KaAfYFfINGm92wbYt2jqqeZPQCmoZonT2JM8XGOd2kgjhzXKIrFxMjkgNOmx6-FXqZCBIKe0x8N_vQXF2tGG7-wSZ8iqGyRZGGefb7i7jg6QCFdVAKYp1DDNcTgS23aBmVYiBKA3LhFaw" alt="Roasting dry fruits in brass kadhai" class="w-full h-full object-cover">
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Purchase & Details -->
+        <div class="lg:col-span-6 flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Bestseller • Small-Batch Kitchen</span>
+              <button type="button" onclick="toggleWishlist(this)" aria-label="Save to wishlist" class="inline-flex items-center gap-xs px-3 py-1 rounded-full border border-light-outline-variant text-label-sm text-light-on-surface hover:border-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite_border</span>
+                <span data-design-text-token="label-sm">Save</span>
+              </button>
+            </div>
+
+            <h1 class="font-display text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Homemade Dry Fruit Ladoo
+            </h1>
+
+            <p class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              ☆☆☆☆☆ • Customer reviews will appear here once verified buyers share feedback
+            </p>
+
+            <div class="flex items-baseline gap-sm pt-xs">
+              <span id="pdp-price" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹449</span>
+              <span id="pdp-mrp" class="text-body-lg text-light-on-surface-variant line-through tabular-nums" data-design-text-token="body-lg">₹499</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">10% OFF</span>
+            </div>
+
+            <p class="text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Hand-rolled homemade laddus crafted with slow-roasted almonds, cashews, pistachios, soft deseeded dates, and pure ghee—prepared in small batches without refined sugar or preservatives.
+            </p>
+          </div>
+
+          <!-- Weight Selector -->
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">Select Weight</span>
+            <div class="flex flex-wrap gap-sm pt-xs">
+              <button type="button" onclick="selectWeight(&#39;250g Box&#39;, 249, 279, this)" class="weight-btn px-lg py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:border-light-primary" data-design-text-token="label-sm">250g Box</button>
+              <button type="button" onclick="selectWeight(&#39;500g Box&#39;, 449, 499, this)" class="weight-btn px-lg py-2 rounded-full border-2 border-light-primary bg-light-surface-container font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">500g Box</button>
+              <button type="button" onclick="selectWeight(&#39;1kg Family Box&#39;, 849, 949, this)" class="weight-btn px-lg py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:border-light-primary" data-design-text-token="label-sm">1kg Family Box</button>
+            </div>
+          </div>
+
+          <!-- Quantity & Actions -->
+          <div class="flex flex-wrap items-center gap-md pt-xs">
+            <div class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1">
+              <button type="button" onclick="changeQty(-1)" aria-label="Decrease quantity" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="pdp-qty" class="w-8 text-center font-label text-label-lg tabular-nums" data-design-text-token="label-lg">1</span>
+              <button type="button" onclick="changeQty(1)" aria-label="Increase quantity" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+
+            <button type="button" onclick="addPdpToCart(this)" class="flex-1 min-w-[160px] py-3.5 px-xl rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shadow-sm" data-design-text-token="label-lg">
+              Add to Cart
+            </button>
+
+            <a href="../checkout/NutrigharCheckout.html" class="py-3.5 px-xl rounded-full border border-light-secondary text-light-secondary font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change text-center" data-design-text-token="label-lg">
+              Buy Now
+            </a>
+          </div>
+
+          <!-- Product Information Tabs (Honest Editable Placeholders) -->
+          <div class="rounded-xl bg-light-surface-container-low p-lg flex flex-col gap-md mt-xs">
+            <div class="flex flex-wrap gap-sm border-b border-light-outline-variant/60 pb-sm">
+              <button type="button" onclick="showTab(&#39;ingredients&#39;, this)" class="info-tab px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Ingredients</button>
+              <button type="button" onclick="showTab(&#39;nutrition&#39;, this)" class="info-tab px-3 py-1.5 rounded-full text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-sm" data-design-text-token="label-sm">Nutrition &amp; Allergens</button>
+              <button type="button" onclick="showTab(&#39;storage&#39;, this)" class="info-tab px-3 py-1.5 rounded-full text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-sm" data-design-text-token="label-sm">Prep &amp; Storage</button>
+              <button type="button" onclick="showTab(&#39;shipping&#39;, this)" class="info-tab px-3 py-1.5 rounded-full text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-sm" data-design-text-token="label-sm">Shipping</button>
+            </div>
+
+            <div id="tab-ingredients" class="info-panel text-body-md text-light-on-surface-variant flex flex-col gap-xs">
+              <p data-design-text-token="body-md"><strong class="text-light-on-surface">Ingredients:</strong> Almonds, Cashews, Pistachios, Deseeded Dates, Pure Ghee, Cardamom (configurable per batch).</p>
+              <p data-design-text-token="body-md"><strong class="text-light-on-surface">Allergen Info:</strong> Contains tree nuts and dairy (ghee). Prepared in a home kitchen that also handles peanuts.</p>
+            </div>
+
+            <div id="tab-nutrition" class="info-panel hidden text-body-md text-light-on-surface-variant flex flex-col gap-xs">
+              <p data-design-text-token="body-md"><strong class="text-light-on-surface">Nutritional Information (Editable Placeholder):</strong> Per 100g values to be populated from your verified kitchen recipe sheet before launch.</p>
+              <p data-design-text-token="body-md"><strong class="text-light-on-surface">Allergen Warning:</strong> Tree nuts, dairy (ghee); may contain traces of peanuts or sesame.</p>
+            </div>
+
+            <div id="tab-storage" class="info-panel hidden text-body-md text-light-on-surface-variant flex flex-col gap-xs">
+              <p data-design-text-token="body-md"><strong class="text-light-on-surface">Preparation Details:</strong> Slow-roasted in a brass kadhai and hand-rolled once cooled in small batches.</p>
+              <p data-design-text-token="body-md"><strong class="text-light-on-surface">Storage &amp; Shelf Life:</strong> Store in an airtight jar in a cool, dry place. Best-before duration is printed on each batch label (editable placeholder).</p>
+            </div>
+
+            <div id="tab-shipping" class="info-panel hidden text-body-md text-light-on-surface-variant flex flex-col gap-xs">
+              <p data-design-text-token="body-md"><strong class="text-light-on-surface">Shipping Information:</strong> Free delivery on orders above ₹499. Dispatched fresh after batch preparation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Genuine Customer Reviews Section -->
+      <section class="mt-3xl pt-2xl border-t border-light-outline-variant/60">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-sm mb-lg">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-primary" data-design-text-token="label-sm">Verified Buyer Feedback</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface mt-xs" data-design-text-token="headline-md">Customer Reviews</h2>
+          </div>
+          <span class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">No reviews yet — awaiting first verified orders</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <div class="rounded-xl bg-light-surface-container-low p-lg flex flex-col justify-between gap-md">
+            <p class="text-body-md text-light-on-surface-variant italic" data-design-text-token="body-md">
+              “Verified customer review placeholder — genuine buyer feedback for Homemade Dry Fruit Ladoo will appear here.”
+            </p>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Verified Buyer • Pending</span>
+          </div>
+          <div class="rounded-xl bg-light-surface-container-low p-lg flex flex-col justify-between gap-md">
+            <p class="text-body-md text-light-on-surface-variant italic" data-design-text-token="body-md">
+              “Verified customer review placeholder — share your thoughts after trying your first batch.”
+            </p>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Verified Buyer • Pending</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Add-to-Cart Bar -->
+    <div class="lg:hidden bg-light-surface-container-lowest border-t border-light-outline-variant px-md py-sm flex items-center justify-between gap-md">
+      <div>
+        <span class="text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Homemade Dry Fruit Ladoo</span>
+        <span id="sticky-price" class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">₹449</span>
+      </div>
+      <button type="button" onclick="addPdpToCart(this)" class="px-xl py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+        Add to Cart
+      </button>
+    </div>
+
+    <!-- Botanical Footer -->
+    <footer class="bg-light-secondary text-light-on-secondary py-2xl px-xl mt-auto">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-md">
+        <div class="inline-flex items-center gap-sm">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-on-secondary">
+            <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.25" class="opacity-40"></circle>
+            <path d="M14 21C14 21 8.5 17.5 8.5 11.8C8.5 8.8 11 6.5 14 6.5C17 6.5 19.5 8.8 19.5 11.8C19.5 17.5 14 21 14 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M14 21V11M14 15.5L16.8 13M14 13.5L11.5 11.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-display text-title-md tracking-widest uppercase">Nutrighar</span>
+        </div>
+        <p class="text-label-sm opacity-80" data-design-text-token="label-sm">© 2026 Nutrighar. Made in Home Kitchen • nutrighar2917@gmail.com</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let qty = 1;
+    let cartCount = 3;
+
+    function swapImage(src, btn) {
+      document.getElementById('pdp-main-img').src = src;
+      document.querySelectorAll('.thumb-btn').forEach(b => {
+        b.className = 'thumb-btn overflow-hidden rounded-lg border border-light-outline-variant aspect-square';
+      });
+      btn.className = 'thumb-btn overflow-hidden rounded-lg border-2 border-light-primary aspect-square';
+    }
+
+    function selectWeight(label, price, mrp, btn) {
+      document.getElementById('pdp-price').textContent = '₹' + price;
+      document.getElementById('pdp-mrp').textContent = '₹' + mrp;
+      document.getElementById('sticky-price').textContent = '₹' + price;
+      document.querySelectorAll('.weight-btn').forEach(b => {
+        b.className = 'weight-btn px-lg py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:border-light-primary';
+      });
+      btn.className = 'weight-btn px-lg py-2 rounded-full border-2 border-light-primary bg-light-surface-container font-label text-label-sm text-light-secondary';
+    }
+
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('pdp-qty').textContent = qty;
+    }
+
+    function addPdpToCart(btn) {
+      cartCount += qty;
+      document.getElementById('pdp-cart-count').textContent = cartCount;
+      const orig = btn.textContent;
+      btn.textContent = 'Added ✓';
+      setTimeout(() => { btn.textContent = orig; }, 900);
+    }
+
+    function toggleWishlist(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      icon.textContent = icon.textContent === 'favorite' ? 'favorite_border' : 'favorite';
+    }
+
+    function showTab(tabId, activeBtn) {
+      document.querySelectorAll('.info-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.info-tab').forEach(b => {
+        b.className = 'info-tab px-3 py-1.5 rounded-full text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-sm';
+      });
+      activeBtn.className = 'info-tab px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+    }
+  </script>
+
+
+</body></html>
