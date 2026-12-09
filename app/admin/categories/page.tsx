@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Category, Product } from '@/types/content';
+import { notifyStorefrontCatalogUpdated } from '@/lib/storefront-sync';
 
 const SUGGESTED_ICONS = ['🍯', '🌾', '🥜', '🫒', '🍪', '🥥', '🍵', '📦', '🌿', '🧈'];
 
@@ -130,6 +131,7 @@ export default function AdminCategoriesPage() {
         setCategories((prev) =>
           prev.map((c) => (c.id === category.id ? { ...c, isActive: !c.isActive } : c))
         );
+        notifyStorefrontCatalogUpdated();
         showToast(`Category ${!category.isActive ? 'Activated' : 'Deactivated'}`);
       }
     } catch (err) {
@@ -147,6 +149,7 @@ export default function AdminCategoriesPage() {
       const data = await res.json();
       if (data.success) {
         setCategories((prev) => prev.filter((c) => c.id !== categoryToDelete.id && c.slug !== categoryToDelete.slug));
+        notifyStorefrontCatalogUpdated();
         showToast('Category successfully deleted');
       }
     } catch (err) {
@@ -189,6 +192,7 @@ export default function AdminCategoriesPage() {
           setCategories((prev) =>
             prev.map((c) => (c.id === editingCategory.id ? { ...c, ...data.data } : c))
           );
+          notifyStorefrontCatalogUpdated();
           showToast('Category updated successfully');
           setIsModalOpen(false);
         } else {
@@ -204,6 +208,7 @@ export default function AdminCategoriesPage() {
         const data = await res.json();
         if (data.success) {
           setCategories((prev) => [...prev, data.data]);
+          notifyStorefrontCatalogUpdated();
           showToast('Category created successfully');
           setIsModalOpen(false);
         } else {
@@ -228,6 +233,7 @@ export default function AdminCategoriesPage() {
       const data = await res.json();
       if (data.success && data.data) {
         setCategories(data.data);
+        notifyStorefrontCatalogUpdated();
         showToast('All category photos synced with official NutriGhar photos!');
       } else {
         showToast('Sync failed: ' + (data.error || 'Unknown error'));

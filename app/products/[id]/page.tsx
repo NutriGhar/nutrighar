@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import { Product } from '@/types/product';
 import ProductCard from '@/components/ProductCard';
 import ProductWhatsAppInquiryModal from '@/components/ProductWhatsAppInquiryModal';
+import { useLiveCatalog } from '@/hooks/useLiveCatalog';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -19,6 +20,7 @@ export default function ProductDetailPage({ params }: PageProps) {
   const router = useRouter();
   const { addItem } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
+  const { products: liveProducts, isLoaded: isCatalogLoaded } = useLiveCatalog();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
@@ -68,6 +70,31 @@ export default function ProductDetailPage({ params }: PageProps) {
     }
     loadProduct();
   }, [productId]);
+
+  useEffect(() => {
+    if (!isCatalogLoaded) return;
+
+    const updatedProduct = liveProducts.find(
+      (item) => item.id === productId || item.slug === productId
+    );
+    if (!updatedProduct) {
+      setProduct(null);
+      setError('Product not found or has been discontinued.');
+      return;
+    }
+
+    setError(null);
+    setProduct(updatedProduct);
+    setRelatedProducts(
+      liveProducts
+        .filter((item) => item.id !== updatedProduct.id && item.categorySlug === updatedProduct.categorySlug)
+        .slice(0, 4)
+    );
+  }, [isCatalogLoaded, liveProducts, productId]);
+
+  useEffect(() => {
+    if (product?.image) setActiveImage(product.image);
+  }, [product?.image]);
 
   if (isLoading) {
     return (

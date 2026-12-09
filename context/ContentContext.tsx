@@ -81,13 +81,24 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
         setContent(e.detail);
       }
     };
+    const handleStorageUpdate = (event: StorageEvent) => {
+      if (event.key === 'nutrighar_custom_content') void refreshContent();
+    };
 
     window.addEventListener('nutrighar_content_updated' as any, handleContentUpdate as any);
-    window.addEventListener('storage', refreshContent);
+    window.addEventListener('storage', handleStorageUpdate);
+    window.addEventListener('focus', refreshContent);
+    const refreshTimer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void refreshContent();
+    }, 30_000);
+    document.addEventListener('visibilitychange', refreshContent);
 
     return () => {
       window.removeEventListener('nutrighar_content_updated' as any, handleContentUpdate as any);
-      window.removeEventListener('storage', refreshContent);
+      window.removeEventListener('storage', handleStorageUpdate);
+      window.removeEventListener('focus', refreshContent);
+      window.clearInterval(refreshTimer);
+      document.removeEventListener('visibilitychange', refreshContent);
     };
   }, []);
 

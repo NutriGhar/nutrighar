@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   WebsiteContent,
   HeroSlideContent,
@@ -19,13 +20,19 @@ import {
 
 export default function AdminContentPage() {
   const [content, setContent] = useState<WebsiteContent | null>(null);
-  const [activeTab, setActiveTab] = useState<keyof WebsiteContent>('heroSlides');
+  const [activeTab, setActiveTab] = useState<keyof WebsiteContent>('hero');
   const [selectedSlideIndex, setSelectedSlideIndex] = useState<number>(0);
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (['heroSlides', 'curatedCollections', 'productSpotlight'].includes(activeTab)) {
+      setActiveTab('hero');
+    }
+  }, [activeTab]);
 
   useEffect(() => {
     async function loadContent() {
@@ -96,13 +103,6 @@ export default function AdminContentPage() {
       setIsSaving(true);
       setError(null);
 
-      // Save to localStorage immediately so it never reverts on refresh
-      const updatedContent = { ...content };
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('nutrighar_custom_content', JSON.stringify(updatedContent));
-        window.dispatchEvent(new CustomEvent('nutrighar_content_updated', { detail: updatedContent }));
-      }
-
       const res = await fetch('/api/content', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -113,18 +113,23 @@ export default function AdminContentPage() {
       });
 
       const data = await res.json();
-      if (data.success && data.data) {
-        const merged = { ...data.data, ...updatedContent };
-        setContent(merged);
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('nutrighar_custom_content', JSON.stringify(merged));
-        }
-        showToast(`Saved "${String(sectionKey)}" changes to live storefront!`);
-      } else {
-        showToast(`Saved "${String(sectionKey)}" changes locally!`);
+      if (!res.ok || !data.success || !data.data) {
+        throw new Error(data.error || 'Failed to save website content.');
       }
+
+      const merged = { ...content, ...data.data };
+      setContent(merged);
+      if (typeof window !== 'undefined') {
+        try {
+          localStorage.setItem('nutrighar_custom_content', JSON.stringify(merged));
+        } catch (storageError) {
+          console.error('Unable to cache saved website content:', storageError);
+        }
+        window.dispatchEvent(new CustomEvent('nutrighar_content_updated', { detail: merged }));
+      }
+      showToast(`Saved "${String(sectionKey)}" changes to live storefront!`);
     } catch (err: any) {
-      showToast(`Saved "${String(sectionKey)}" changes locally!`);
+      setError(err.message || 'Failed to save website content.');
     } finally {
       setIsSaving(false);
     }
@@ -330,16 +335,13 @@ export default function AdminContentPage() {
   }
 
   const tabs: Array<{ id: keyof WebsiteContent; label: string; icon: string }> = [
-    { id: 'heroSlides', label: 'Hero Carousel Slides', icon: '🎠' },
-    { id: 'curatedCollections', label: 'Curated Collections', icon: '🛍️' },
-    { id: 'productSpotlight', label: 'Product Spotlight (Protein Ladoo)', icon: '✨' },
-    { id: 'testimonials', label: 'Loved Across India (Testimonials)', icon: '💬' },
+    { id: 'hero', label: 'Homepage Hero', icon: '🌟' },
+    { id: 'brandStory', label: 'Our Story', icon: '📖' },
+    { id: 'testimonials', label: 'Customer Reviews', icon: '💬' },
+    { id: 'newsletter', label: 'Newsletter', icon: '💌' },
     { id: 'announcement', label: 'Announcement Bar', icon: '📢' },
-    { id: 'brandStory', label: 'Brand Story & Philosophy', icon: '📖' },
     { id: 'contact', label: 'Contact & Support', icon: '📞' },
     { id: 'footer', label: 'Footer & Socials', icon: '⚓' },
-    { id: 'newsletter', label: 'Newsletter', icon: '💌' },
-    { id: 'hero', label: 'Single Hero (Legacy)', icon: '🌟' },
   ];
 
   return (
@@ -362,17 +364,31 @@ export default function AdminContentPage() {
             Website Content Editor
           </h1>
           <p className="text-sm text-[#6B635B] font-light mt-1">
-            Edit carousel banner slides, product photos, announcements, and brand narratives in real-time.
+            Edit the live homepage hero, story, reviews, and newsletter, plus site-wide announcements and contact details.
           </p>
         </div>
 
-        <button
-          onClick={() => handleSaveSection(activeTab)}
-          disabled={isSaving}
-          className="px-6 py-3 rounded-xl bg-[#1E382B] hover:bg-[#2A4F3C] text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-md disabled:opacity-50 flex items-center gap-2 self-start sm:self-auto cursor-pointer"
-        >
-          {isSaving ? 'Saving Updates...' : '💾 Publish Live Content'}
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <Link
+            href="/admin/products"
+            className="px-4 py-3 rounded-xl border border-[#D8CEBE] bg-white text-[#1E382B] text-xs font-semibold uppercase tracking-wider hover:bg-[#FAF7F2] transition-colors"
+          >
+            Manage Products
+          </Link>
+          <Link
+            href="/admin/categories"
+            className="px-4 py-3 rounded-xl border border-[#D8CEBE] bg-white text-[#1E382B] text-xs font-semibold uppercase tracking-wider hover:bg-[#FAF7F2] transition-colors"
+          >
+            Manage Categories
+          </Link>
+          <button
+            onClick={() => handleSaveSection(activeTab)}
+            disabled={isSaving}
+            className="px-6 py-3 rounded-xl bg-[#1E382B] hover:bg-[#2A4F3C] text-white text-xs font-semibold uppercase tracking-wider transition-all shadow-md disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+          >
+            {isSaving ? 'Saving Updates...' : '💾 Publish Live Content'}
+          </button>
+        </div>
       </div>
 
       {error && (
@@ -403,7 +419,7 @@ export default function AdminContentPage() {
       <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8E1D7] shadow-sm space-y-6">
         
         {/* ================= HERO CAROUSEL SLIDES ================= */}
-        {activeTab === 'heroSlides' && (
+        {tabs.some((tab) => tab.id === activeTab) && activeTab === 'heroSlides' && (
           <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
               <div>
@@ -717,7 +733,7 @@ export default function AdminContentPage() {
         )}
 
         {/* ================= CURATED COLLECTIONS ================= */}
-        {activeTab === 'curatedCollections' && (
+        {tabs.some((tab) => tab.id === activeTab) && activeTab === 'curatedCollections' && (
           <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
               <div>
@@ -994,7 +1010,7 @@ export default function AdminContentPage() {
         )}
 
         {/* ================= PRODUCT SPOTLIGHT ================= */}
-        {activeTab === 'productSpotlight' && (
+        {tabs.some((tab) => tab.id === activeTab) && activeTab === 'productSpotlight' && (
           <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
               <div>

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Category, Product } from '@/types/content';
+import { notifyStorefrontCatalogUpdated } from '@/lib/storefront-sync';
 
 interface EditProductPageProps {
   params: Promise<{ id: string }>;
@@ -183,6 +184,7 @@ export default function EditProductPage({ params }: EditProductPageProps) {
         return;
       }
 
+      notifyStorefrontCatalogUpdated();
       window.location.href = '/admin/products';
     } catch (err: any) {
       setError(err.message || 'An error occurred while saving.');
@@ -205,6 +207,7 @@ export default function EditProductPage({ params }: EditProductPageProps) {
         return;
       }
 
+      notifyStorefrontCatalogUpdated();
       window.location.href = '/admin/products';
     } catch (err: any) {
       setError(err.message || 'Failed to delete product');

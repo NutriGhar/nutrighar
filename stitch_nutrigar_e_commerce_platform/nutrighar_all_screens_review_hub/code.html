@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrighar — All Screens Review Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'turmeric': '#B45309',
+        'leaf': '#4A661B',
+        'light-primary': '#4A661B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3B5215',
+        'light-on-primary-container': '#E9F2DA',
+        'light-secondary': '#1B3B2B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F2DA',
+        'light-on-secondary-container': '#1B3B2B',
+        'light-tertiary': '#9B4500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE5',
+        'light-on-tertiary-container': '#532200',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EBEBEB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8F5',
+        'light-surface-container': '#F2F6EC',
+        'light-surface-container-high': '#E9F0DF',
+        'light-surface-container-highest': '#DFE7D3',
+        'light-on-surface': '#111111',
+        'light-surface-variant': '#EBEBEB',
+        'light-on-surface-variant': '#525252',
+        'light-outline': '#737373',
+        'light-outline-variant': '#D4D8CE',
+        'light-inverse-surface': '#111111',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#B8D487',
+        'dark-primary': '#B8D487',
+        'dark-on-primary': '#23330A',
+        'dark-primary-container': '#3B5215',
+        'dark-on-primary-container': '#E9F2DA',
+        'dark-secondary': '#9CD3AA',
+        'dark-on-secondary': '#00391C',
+        'dark-secondary-container': '#1F5333',
+        'dark-on-secondary-container': '#C6FED3',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#5A2500',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111310',
+        'dark-on-background': '#E5E7E1',
+        'dark-surface': '#111310',
+        'dark-surface-dim': '#111310',
+        'dark-surface-bright': '#363A34',
+        'dark-surface-container-lowest': '#0C0E0B',
+        'dark-surface-container-low': '#191C17',
+        'dark-surface-container': '#1E221C',
+        'dark-surface-container-high': '#282C26',
+        'dark-surface-container-highest': '#333830',
+        'dark-on-surface': '#E5E7E1',
+        'dark-surface-variant': '#42473E',
+        'dark-on-surface-variant': '#C2C7BC',
+        'dark-outline': '#8C9187',
+        'dark-outline-variant': '#42473E',
+        'dark-inverse-surface': '#E5E7E1',
+        'dark-inverse-on-surface': '#191C17',
+        'dark-inverse-primary': '#4A661B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Jost"', 'sans-serif'],
+        'body': ['"Jost"', 'sans-serif'],
+        'label': ['"Jost"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-secondary text-light-on-secondary border-b border-light-outline-variant/20">
+      <div class="max-w-7xl mx-auto px-xl h-16 flex items-center justify-between gap-md">
+        <div class="inline-flex items-center gap-sm">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-on-secondary">
+            <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.25" class="opacity-40"></circle>
+            <path d="M14 21C14 21 8.5 17.5 8.5 11.8C8.5 8.8 11 6.5 14 6.5C17 6.5 19.5 8.8 19.5 11.8C19.5 17.5 14 21 14 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M14 21V11M14 15.5L16.8 13M14 13.5L11.5 11.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path>
+          </svg>
+          <div>
+            <span class="font-display text-title-lg tracking-widest uppercase">Nutrighar</span>
+            <span class="hidden sm:inline text-label-sm opacity-80 ml-sm" data-design-text-token="label-sm">Complete Prototype Review Hub</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-xs sm:gap-sm shrink-0">
+          <a href="../home/NutrigharHome.html" class="px-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="hidden sm:inline" data-design-text-token="label-sm">Launch Desktop Store</span>
+            <span class="sm:hidden" data-design-text-token="label-sm">Desktop</span>
+          </a>
+          <a href="../mobile-home/NutrigharHomeMobile.html" class="px-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-secondary font-label text-label-sm whitespace-nowrap hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="hidden sm:inline" data-design-text-token="label-sm">Launch Mobile App</span>
+            <span class="sm:hidden" data-design-text-token="label-sm">Mobile</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Hub -->
+    <main class="max-w-7xl w-full mx-auto px-xl py-2xl flex-1 flex flex-col gap-xl">
+
+      <!-- Overview & Quick Filters -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-lg">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-primary" data-design-text-token="label-sm">All 23 Screens in One Place</span>
+          <h1 class="font-headline text-headline-lg text-light-on-surface mt-xs" data-design-text-token="headline-lg">Nutrighar UI Review Directory</h1>
+          <p class="text-body-md text-light-on-surface-variant mt-xs max-w-prose" data-design-text-token="body-md">
+            Browse every desktop, mobile, checkout, customer account, and owner admin screen below. Click any card to preview it inline or open it directly.
+          </p>
+        </div>
+
+        <div class="w-full lg:w-72 relative">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" oninput="searchScreens(this.value)" placeholder="Filter screens by name..." aria-label="Filter screens" class="w-full pl-10 pr-md py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+      </section>
+
+      <!-- Category Tabs -->
+      <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="Screen categories">
+        <button type="button" onclick="filterGroup(&#39;all&#39;, this)" class="hub-tab px-lg py-2 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">All Screens (23)</button>
+        <button type="button" onclick="filterGroup(&#39;storefront&#39;, this)" class="hub-tab px-lg py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Desktop Storefront &amp; Checkout (7)</button>
+        <button type="button" onclick="filterGroup(&#39;account&#39;, this)" class="hub-tab px-lg py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Customer Account &amp; Orders (5)</button>
+        <button type="button" onclick="filterGroup(&#39;mobile&#39;, this)" class="hub-tab px-lg py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Mobile Experience (8)</button>
+        <button type="button" onclick="filterGroup(&#39;admin&#39;, this)" class="hub-tab px-lg py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Owner Admin Portal (3)</button>
+      </div>
+
+      <!-- Screen Grid (populated cleanly in HTML) -->
+      <section id="screens-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+
+        <!-- Storefront & Checkout -->
+        <article data-group="storefront" data-title="home storefront landing page" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Desktop Storefront</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Home &amp; Storefront</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Hero banner, borderless category grid, bestseller cards, kitchen story, ingredient transparency, and review slots.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../home/NutrigharHome.html&#39;, &#39;Home &amp; Storefront&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../home/NutrigharHome.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="storefront" data-title="shop all category listing search" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Desktop Storefront</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Shop &amp; Category Listing</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Category filtering, live product search, empty-search fallback, out-of-stock state, and Quick View modal.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../shop/NutrigharShop.html&#39;, &#39;Shop &amp; Category Listing&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../shop/NutrigharShop.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="storefront" data-title="product details gallery nutrition storage" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Desktop Storefront</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Product Details</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Interactive photo gallery, pack weight selectors, ingredient &amp; storage tabs, and customer review placeholders.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../product/NutrigharProductDetail.html&#39;, &#39;Product Details&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../product/NutrigharProductDetail.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="storefront" data-title="shopping cart coupon" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Desktop Checkout</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Shopping Cart</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Quantity steppers, coupon code entry, free delivery progress, and itemized order summary.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../cart/NutrigharCart.html&#39;, &#39;Shopping Cart&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../cart/NutrigharCart.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="storefront" data-title="checkout payment delivery address" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Desktop Checkout</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Checkout</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Contact details, delivery address selection, UPI/Card/COD payment options, and sticky summary.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../checkout/NutrigharCheckout.html&#39;, &#39;Checkout&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../checkout/NutrigharCheckout.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="storefront" data-title="order confirmation placed successfully" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Desktop Checkout</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Order Confirmation</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Order ID #NG-1049, estimated delivery window, itemized receipt, and kitchen batch freshness note.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../order-confirmation/NutrigharOrderSuccess.html&#39;, &#39;Order Confirmation&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../order-confirmation/NutrigharOrderSuccess.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="storefront" data-title="payment failed retry" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Edge Case</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Payment Failed &amp; Retry</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Reassuring refund note, payment method switcher (UPI, Card, COD), and one-click retry CTA.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../payment-failed/NutrigharPaymentFailed.html&#39;, &#39;Payment Failed &amp; Retry&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../payment-failed/NutrigharPaymentFailed.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <!-- Account & Post-Order -->
+        <article data-group="account" data-title="login otp sign up" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Customer Account</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Login &amp; OTP</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Split-screen pantry photography with mobile number entry and 6-digit OTP verification.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../login/NutrigharLogin.html&#39;, &#39;Login &amp; OTP&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../login/NutrigharLogin.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="account" data-title="my orders history" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Customer Account</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">My Orders</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Filterable order history (All / In Progress / Delivered) with item thumbnails and Reorder actions.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../orders/NutrigharOrders.html&#39;, &#39;My Orders&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../orders/NutrigharOrders.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="account" data-title="order tracking details courier" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Customer Account</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Order Details &amp; Tracking</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">5-step kitchen &amp; courier progress tracker with AWB number, batch IDs, and payment summary.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../order-tracking/NutrigharOrderTracking.html&#39;, &#39;Order Details &amp; Tracking&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../order-tracking/NutrigharOrderTracking.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="account" data-title="my addresses saved delivery" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Customer Account</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">My Addresses</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Saved Home &amp; Work address cards, default toggle, and inline Add New Address form.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../addresses/NutrigharAddresses.html&#39;, &#39;My Addresses&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../addresses/NutrigharAddresses.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="account" data-title="offers coupons wishlist" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Customer Account</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Offers &amp; Wishlist</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Copyable coupon codes, value combo packs, and saved wishlist items with Move to Cart.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../offers/NutrigharOffers.html&#39;, &#39;Offers &amp; Coupons&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Offers</button>
+            <button type="button" onclick="openPreview(&#39;../wishlist/NutrigharWishlist.html&#39;, &#39;My Wishlist&#39;, &#39;desktop&#39;)" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Wishlist</button>
+          </div>
+        </article>
+
+        <!-- Mobile Experience -->
+        <article data-group="mobile" data-title="mobile home storefront" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Mobile (390px)</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Mobile — Home</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mobile hero, scrollable category chips, 2-column bestseller cards, and bottom tab bar.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../mobile-home/NutrigharHomeMobile.html&#39;, &#39;Mobile — Home&#39;, &#39;mobile&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../mobile-home/NutrigharHomeMobile.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="mobile" data-title="mobile shop search" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Mobile (390px)</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Mobile — Shop &amp; Search</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mobile search bar, category filter chips, and 2-column product catalog with quick Add.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../mobile-shop/NutrigharShopMobile.html&#39;, &#39;Mobile — Shop &amp; Search&#39;, &#39;mobile&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../mobile-shop/NutrigharShopMobile.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="mobile" data-title="mobile product details" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Mobile (390px)</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Mobile — Product Details</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Swipe-ready photo gallery, pack-size toggle, ingredients/storage card, and Add to Cart bar.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../mobile-product/NutrigharProductMobile.html&#39;, &#39;Mobile — Product Details&#39;, &#39;mobile&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../mobile-product/NutrigharProductMobile.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="mobile" data-title="mobile shopping cart" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Mobile (390px)</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Mobile — Shopping Cart</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Compact item cards with quantity steppers, coupon input, bill summary, and Checkout CTA.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../mobile-cart/NutrigharCartMobile.html&#39;, &#39;Mobile — Shopping Cart&#39;, &#39;mobile&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../mobile-cart/NutrigharCartMobile.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="mobile" data-title="mobile checkout" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Mobile (390px)</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Mobile — Checkout</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Saved address summary, UPI/Card/COD selector, and Place Order action bar.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../mobile-checkout/NutrigharCheckoutMobile.html&#39;, &#39;Mobile — Checkout&#39;, &#39;mobile&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../mobile-checkout/NutrigharCheckoutMobile.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="mobile" data-title="mobile my orders" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Mobile (390px)</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Mobile — My Orders</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mobile order cards with live kitchen status, Track Order, and Reorder buttons.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../mobile-orders/NutrigharOrdersMobile.html&#39;, &#39;Mobile — My Orders&#39;, &#39;mobile&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../mobile-orders/NutrigharOrdersMobile.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="mobile" data-title="mobile login otp" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Mobile (390px)</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Mobile — Login &amp; OTP</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Clean mobile sign-in with +91 phone input and instant OTP verification flow.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../mobile-login/NutrigharLoginMobile.html&#39;, &#39;Mobile — Login &amp; OTP&#39;, &#39;mobile&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../mobile-login/NutrigharLoginMobile.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <!-- Owner Admin Portal -->
+        <article data-group="admin" data-title="admin dashboard portal 12 modules" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Owner Admin</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Admin Portal (12 Modules)</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dashboard, Products, Categories, Orders, Batches, Customers, Coupons, CMS, Reviews, Reports, Settings &amp; Security.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../admin/NutrigharAdmin.html&#39;, &#39;Admin Portal (12 Modules)&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../admin/NutrigharAdmin.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="admin" data-title="admin add edit product form" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Owner Admin</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Add &amp; Edit Product</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Drag-and-drop multi-image uploader, auto-discount pricing, batch dates, and food/kitchen metadata.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../admin-product/NutrigharAdminProductForm.html&#39;, &#39;Add &amp; Edit Product&#39;, &#39;desktop&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../admin-product/NutrigharAdminProductForm.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+
+        <article data-group="admin" data-title="mobile owner admin" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-lg flex flex-col justify-between gap-md h-full">
+          <div class="flex flex-col gap-xs">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Mobile Admin</span>
+            <h2 class="font-title text-title-lg text-light-on-surface mt-xs" data-design-text-token="title-lg">Mobile — Owner Admin</h2>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">On-the-go order packing, shipping status updates, daily sales KPIs, and low-stock restock alerts.</p>
+          </div>
+          <div class="flex items-center gap-sm pt-sm border-t border-light-outline-variant/60">
+            <button type="button" onclick="openPreview(&#39;../mobile-admin/NutrigharAdminMobile.html&#39;, &#39;Mobile — Owner Admin&#39;, &#39;mobile&#39;)" class="flex-1 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container" data-design-text-token="label-sm">Preview</button>
+            <a href="../mobile-admin/NutrigharAdminMobile.html" class="px-md py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">Open</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Inline Preview Modal -->
+    <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/70 p-md flex items-center justify-center">
+      <div class="w-full max-w-6xl h-[921px] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col overflow-hidden shadow-xl" data-stitch-vh="h-[921px]===h-[90vh]">
+        <div class="px-lg py-sm bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between gap-md">
+          <h3 id="preview-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Screen Preview</h3>
+          <div class="flex items-center gap-sm">
+            <button type="button" onclick="setFrameMode(&#39;desktop&#39;)" class="px-md py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm" data-design-text-token="label-sm">Desktop</button>
+            <button type="button" onclick="setFrameMode(&#39;mobile&#39;)" class="px-md py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm" data-design-text-token="label-sm">Mobile (390px)</button>
+            <a id="preview-newtab" href="#" target="_blank" rel="noopener" class="px-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Open Full</a>
+            <button type="button" onclick="closePreview()" aria-label="Close preview" class="p-1.5 rounded-full hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex-1 bg-light-surface-container p-md flex items-center justify-center overflow-auto">
+          <iframe id="preview-frame" title="Screen preview" class="w-full h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-light-secondary text-light-on-secondary py-lg px-xl mt-auto">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-sm text-label-sm opacity-85">
+        <p data-design-text-token="label-sm">© 2026 Nutrighar. Complete Storefront &amp; Admin Prototype.</p>
+        <p data-design-text-token="label-sm">Desktop &amp; Mobile Responsive</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function filterGroup(group, btn) {
+      document.querySelectorAll('.hub-tab').forEach(b => {
+        b.className = 'hub-tab px-lg py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container';
+      });
+      btn.className = 'hub-tab px-lg py-2 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm';
+      document.querySelectorAll('#screens-grid article').forEach(card => {
+        card.classList.toggle('hidden', group !== 'all' && card.dataset.group !== group);
+      });
+    }
+
+    function searchScreens(q) {
+      const term = q.trim().toLowerCase();
+      document.querySelectorAll('#screens-grid article').forEach(card => {
+        card.classList.toggle('hidden', term && !card.dataset.title.includes(term));
+      });
+    }
+
+    function openPreview(url, title, mode) {
+      document.getElementById('preview-title').textContent = title;
+      document.getElementById('preview-frame').src = url;
+      document.getElementById('preview-newtab').href = url;
+      setFrameMode(mode || 'desktop');
+      document.getElementById('preview-modal').classList.remove('hidden');
+    }
+
+    function setFrameMode(mode) {
+      const frame = document.getElementById('preview-frame');
+      if (mode === 'mobile') {
+        frame.style.width = '390px';
+      } else {
+        frame.style.width = '100%';
+      }
+    }
+
+    function closePreview() {
+      document.getElementById('preview-modal').classList.add('hidden');
+      document.getElementById('preview-frame').src = 'about:blank';
+    }
+  </script>
+
+
+</body></html>

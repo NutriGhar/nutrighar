@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Product, Category } from '@/types/content';
+import { notifyStorefrontCatalogUpdated } from '@/lib/storefront-sync';
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -56,6 +57,7 @@ export default function AdminProductsPage() {
         setProducts((prev) =>
           prev.map((p) => (p.id === product.id ? { ...p, isActive: !p.isActive } : p))
         );
+        notifyStorefrontCatalogUpdated();
         showToast(`Product marked as ${!product.isActive ? 'Active' : 'Inactive'}`);
       }
     } catch (err) {
@@ -74,6 +76,7 @@ export default function AdminProductsPage() {
       const data = await res.json();
       if (data.success) {
         setProducts((prev) => prev.filter((p) => p.id !== productToDelete.id));
+        notifyStorefrontCatalogUpdated();
         showToast('Product successfully deleted');
       }
     } catch (err) {
