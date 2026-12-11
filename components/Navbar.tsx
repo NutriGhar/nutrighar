@@ -79,9 +79,7 @@ export default function Navbar() {
           </p>
           <Link
             href="/offers"
-            className={`px-3 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase hover:bg-light-primary-container transition-colors duration-150 ${
-              isHome ? 'hidden md:inline-flex' : ''
-            }`}
+            className="px-3 py-0.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase hover:bg-light-primary-container transition-colors duration-150 inline-flex"
           >
             Shop Offers
           </Link>
@@ -317,6 +315,8 @@ export default function Navbar() {
             <Link href="/products" onClick={() => setIsMenuOpen(false)} className="block py-1.5">Shop All</Link>
             <Link href="/products?category=mithai" onClick={() => setIsMenuOpen(false)} className="block py-1.5">Dry Fruit Laddus</Link>
             <Link href="/products?category=peanut-butter" onClick={() => setIsMenuOpen(false)} className="block py-1.5">Nut Butters</Link>
+            <Link href="/products?category=protein-nutrition" onClick={() => setIsMenuOpen(false)} className="block py-1.5">Traditional Foods</Link>
+            <Link href="/products?category=healthy-snacks" onClick={() => setIsMenuOpen(false)} className="block py-1.5">Homemade Spices</Link>
             <Link href="/offers" onClick={() => setIsMenuOpen(false)} className="block py-1.5">Offers &amp; Coupons</Link>
             <Link href="/orders" onClick={() => setIsMenuOpen(false)} className="block py-1.5">My Orders</Link>
             <Link href="/wishlist" onClick={() => setIsMenuOpen(false)} className="block py-1.5">My Wishlist</Link>
